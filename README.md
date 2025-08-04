@@ -1,0 +1,238 @@
+# i18n Layout Template
+
+A reusable, embeddable HTML/CSS/JS layout template with internationalization (i18n), theming, and responsive design capabilities. This template provides a solid foundation for web projects that need multi-language support and modern UI features.
+
+## ✨ Features
+
+### 🌍 Internationalization (i18n)
+- **Three supported languages**: English, Spanish, Russian
+- **Automatic language detection**: Detects user's browser language on first load
+- **Manual language switching**: Dropdown selector to override language
+- **Persistent preferences**: Language choice saved in localStorage
+- **JSON-based translations**: All translations stored in `src/i18n/` directory
+- **Fallback system**: Works even if JSON files fail to load
+
+### 🌓 Theme System
+- **Light and dark themes**: Beautiful glass morphism design
+- **System preference detection**: Automatically detects user's system theme preference
+- **Manual theme toggle**: Button to switch between themes
+- **Persistent theme**: Theme choice saved in localStorage
+- **Smooth transitions**: CSS transitions for theme switching
+
+### 📱 Responsive Design
+- **Mobile-first approach**: Optimized for all screen sizes
+- **Specific breakpoints**:
+  - Mobile Small: iPhone 6-8 (375px)
+  - Mobile Large: iPhone X-16 (414px)
+  - Tablet: iPad mini (768px)
+  - Desktop: 1024px and above
+- **Touch-friendly**: Optimized for touch devices
+- **Accessibility**: WCAG compliant with keyboard navigation
+
+### 🎨 Modern Design
+- **Glass morphism effects**: Translucent backgrounds with backdrop blur
+- **CSS custom properties**: Easy theming and customization
+- **Semantic HTML5**: Proper structure with header, main, footer
+- **Clean typography**: System font stack for optimal performance
+
+## 📁 Project Structure
+
+```
+i18n-layout-template/
+├── index.html                          # Main template file
+├── README.md                           # This documentation
+├── src/
+│   ├── style/
+│   │   └── template/
+│   │       ├── variables.css           # CSS custom properties
+│   │       ├── reset.css               # CSS reset and normalize
+│   │       ├── base.css                # Base styles and utilities
+│   │       ├── header.css              # Header component styles
+│   │       ├── footer.css              # Footer component styles
+│   │       └── responsive.css          # Responsive design rules
+│   ├── script/
+│   │   └── template/
+│   │       ├── i18n.js                 # Internationalization system
+│   │       ├── theme.js                # Theme management
+│   │       ├── responsive.js           # Responsive utilities
+│   │       └── main.js                 # Main application logic
+│   ├── i18n/
+│   │   ├── en.json                     # English translations
+│   │   ├── es.json                     # Spanish translations
+│   │   └── ru.json                     # Russian translations
+│   └── img/                            # Images directory
+```
+
+## 🚀 Quick Start
+
+### Option 1: Direct Use
+1. Download or clone this repository
+2. Open `index.html` in a web browser
+3. The template will automatically detect your language and theme preferences
+
+### Option 2: Integration into Existing Project
+1. Copy the `src/` directory to your project
+2. Include the CSS files in your HTML:
+```html
+<link rel="stylesheet" href="src/style/template/variables.css">
+<link rel="stylesheet" href="src/style/template/reset.css">
+<link rel="stylesheet" href="src/style/template/base.css">
+<link rel="stylesheet" href="src/style/template/header.css">
+<link rel="stylesheet" href="src/style/template/footer.css">
+<link rel="stylesheet" href="src/style/template/responsive.css">
+```
+
+3. Include the JavaScript files:
+```html
+<script src="src/script/template/i18n.js"></script>
+<script src="src/script/template/theme.js"></script>
+<script src="src/script/template/responsive.js"></script>
+<script src="src/script/template/main.js"></script>
+```
+
+4. Copy the HTML structure from `index.html` and customize as needed
+
+## 🛠️ Customization
+
+### Adding New Languages
+1. Create a new JSON file in `src/i18n/` (e.g., `fr.json`)
+2. Add all translation keys with French translations
+3. Update the supported languages in `src/script/template/i18n.js`:
+```javascript
+this.supportedLanguages = ['en', 'es', 'ru', 'fr'];
+```
+4. Add the language option to the HTML select:
+```html
+<option value="fr">Français</option>
+```
+
+### Customizing Themes
+Edit CSS custom properties in `src/style/template/variables.css`:
+```css
+:root {
+    --primary-color: #your-color;
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    /* ... other variables */
+}
+```
+
+### Modifying Content
+Replace the demo content in `index.html` with your own:
+- Update the logo/site title
+- Replace the main content section
+- Customize footer information
+- Add your own navigation items
+
+### Responsive Breakpoints
+Modify breakpoints in `src/script/template/responsive.js`:
+```javascript
+this.breakpoints = {
+    'mobile-small': 375,
+    'mobile-large': 414,
+    'tablet': 768,
+    'desktop': 1024,
+    // Add your custom breakpoints
+};
+```
+
+## 🎯 Usage Examples
+
+### Accessing the Template API
+```javascript
+// Wait for template to initialize
+document.addEventListener('templateInitialized', (e) => {
+    const template = e.detail;
+    
+    // Change language
+    template.i18nManager.setLanguage('es');
+    
+    // Toggle theme
+    template.themeManager.toggleTheme();
+    
+    // Get current breakpoint
+    console.log(template.responsiveManager.getCurrentBreakpoint());
+});
+
+// Or use the global instance
+window.layoutTemplate.setLanguage('ru');
+window.layoutTemplate.setTheme('dark');
+```
+
+### Listening to Events
+```javascript
+// Language changes
+document.addEventListener('languageChanged', (e) => {
+    console.log('Language changed to:', e.detail.language);
+});
+
+// Theme changes
+document.addEventListener('themeChanged', (e) => {
+    console.log('Theme changed to:', e.detail.theme);
+});
+
+// Breakpoint changes
+document.addEventListener('breakpointChanged', (e) => {
+    console.log('Breakpoint changed to:', e.detail.breakpoint);
+});
+```
+
+## 🌐 Browser Compatibility
+
+- **Modern browsers**: Chrome 60+, Firefox 55+, Safari 12+, Edge 79+
+- **CSS Features**: CSS Grid, Custom Properties, Backdrop Filter
+- **JavaScript Features**: ES6+, Fetch API, localStorage
+- **Accessibility**: WCAG 2.1 AA compliant
+
+## 📱 Mobile Support
+
+- **Touch-optimized**: 44px minimum touch targets
+- **Responsive images**: Automatic scaling
+- **Viewport meta tag**: Proper mobile rendering
+- **Orientation support**: Handles device rotation
+- **Performance**: Optimized for mobile networks
+
+## ♿ Accessibility Features
+
+- **Semantic HTML**: Proper heading hierarchy and landmarks
+- **Keyboard navigation**: Full keyboard support with visible focus
+- **Screen reader support**: ARIA labels and descriptions
+- **High contrast mode**: Respects user preferences
+- **Reduced motion**: Respects prefers-reduced-motion
+- **Color contrast**: WCAG AA compliant color ratios
+
+## 🔧 Development
+
+### Local Development
+1. Clone the repository
+2. Open `index.html` in a web browser
+3. Make changes to CSS/JS files
+4. Refresh browser to see changes
+
+### Building for Production
+The template is ready for production as-is. For optimization:
+1. Minify CSS and JavaScript files
+2. Optimize images
+3. Enable gzip compression on your server
+4. Set appropriate cache headers
+
+## 📄 License
+
+This project is open source and available under the MIT License.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit issues, feature requests, or pull requests.
+
+## 📞 Support
+
+- **Email**: admin@d9911.org
+- **Issues**: Create an issue on the project repository
+- **Documentation**: This README and inline code comments
+
+## 🔄 Version History
+
+- **v1.0.0**: Initial release with i18n, theming, and responsive design
+
+---
+
+**Built with ❤️ by Kilo Code**

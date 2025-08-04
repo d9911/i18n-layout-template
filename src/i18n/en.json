@@ -1,0 +1,34 @@
+{
+    "page_title": "Reusable Layout Template",
+    "site_title": "Your Project",
+    "theme_toggle": "Toggle theme",
+    
+    "welcome_title": "Welcome to the Layout Template",
+    "welcome_description": "This is a reusable layout template with internationalization, theming, and responsive design. Replace this content with your own.",
+    
+    "feature_i18n": "Internationalization",
+    "feature_i18n_desc": "Support for multiple languages with JSON-based translations.",
+    
+    "feature_theme": "Theme System",
+    "feature_theme_desc": "Light and dark themes with system preference detection.",
+    
+    "feature_responsive": "Responsive Design",
+    "feature_responsive_desc": "Adaptive layout for all screen sizes and devices.",
+    
+    "footer_about": "About This Project",
+    "footer_description": "A reusable HTML/CSS/JS layout template with internationalization and theming capabilities.",
+    
+    "footer_author": "Author",
+    "footer_built_by": "Built by Kilo Code",
+    "footer_contact": "Contact",
+    
+    "footer_links": "Links",
+    "footer_reviews": "Reviews",
+    "footer_history": "Project History",
+    "footer_docs": "Documentation",
+    
+    "footer_copyright": "© 2024 i18n Layout Template. All rights reserved.",
+    
+    "light_theme": "Light theme",
+    "dark_theme": "Dark theme"
+}

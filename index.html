@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page_title">Reusable Layout Template</title>
+    
+    <!-- Template CSS -->
+    <link rel="stylesheet" href="src/style/template/variables.css">
+    <link rel="stylesheet" href="src/style/template/reset.css">
+    <link rel="stylesheet" href="src/style/template/base.css">
+    <link rel="stylesheet" href="src/style/template/header.css">
+    <link rel="stylesheet" href="src/style/template/footer.css">
+    <link rel="stylesheet" href="src/style/template/responsive.css">
+</head>
+<body>
+    <!-- Header Component -->
+    <header class="template-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <h1 class="logo" data-i18n="site_title">Your Project</h1>
+            </div>
+            
+            <nav class="header-nav">
+                <div class="nav-controls">
+                    <!-- Language Switcher -->
+                    <div class="language-controls">
+                        <select class="language-select" id="languageSelect">
+                            <option value="en">English</option>
+                            <option value="es">Español</option>
+                            <option value="ru">Русский</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Theme Toggle -->
+                    <button class="theme-toggle" id="themeToggle" data-i18n="theme_toggle" title="Toggle theme">
+                        🌙
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="template-main">
+        <div class="main-container">
+            <section class="content-section">
+                <h2 data-i18n="welcome_title">Welcome to the Layout Template</h2>
+                <p data-i18n="welcome_description">This is a reusable layout template with internationalization, theming, and responsive design. Replace this content with your own.</p>
+                
+                <div class="demo-cards">
+                    <div class="demo-card">
+                        <h3 data-i18n="feature_i18n">Internationalization</h3>
+                        <p data-i18n="feature_i18n_desc">Support for multiple languages with JSON-based translations.</p>
+                    </div>
+                    <div class="demo-card">
+                        <h3 data-i18n="feature_theme">Theme System</h3>
+                        <p data-i18n="feature_theme_desc">Light and dark themes with system preference detection.</p>
+                    </div>
+                    <div class="demo-card">
+                        <h3 data-i18n="feature_responsive">Responsive Design</h3>
+                        <p data-i18n="feature_responsive_desc">Adaptive layout for all screen sizes and devices.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer Component -->
+    <footer class="template-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 data-i18n="footer_about">About This Project</h4>
+                    <p data-i18n="footer_description">A reusable HTML/CSS/JS layout template with internationalization and theming capabilities.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-i18n="footer_author">Author</h4>
+                    <p data-i18n="footer_built_by">Built by Kilo Code</p>
+                    <p>
+                        <a href="mailto:admin@d9911.org" class="footer-link" data-i18n="footer_contact">Contact</a>
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-i18n="footer_links">Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link" data-i18n="footer_reviews">Reviews</a></li>
+                        <li><a href="#" class="footer-link" data-i18n="footer_history">Project History</a></li>
+                        <li><a href="#" class="footer-link" data-i18n="footer_docs">Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-i18n="footer_copyright">© 2024 i18n Layout Template. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Template JavaScript -->
+    <script src="src/script/template/i18n.js"></script>
+    <script src="src/script/template/theme.js"></script>
+    <script src="src/script/template/responsive.js"></script>
+    <script src="src/script/template/main.js"></script>
+</body>
+</html>

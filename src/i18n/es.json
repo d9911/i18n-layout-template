@@ -1,0 +1,34 @@
+{
+    "page_title": "Plantilla de Diseño Reutilizable",
+    "site_title": "Tu Proyecto",
+    "theme_toggle": "Cambiar tema",
+    
+    "welcome_title": "Bienvenido a la Plantilla de Diseño",
+    "welcome_description": "Esta es una plantilla de diseño reutilizable con internacionalización, temas y diseño responsivo. Reemplaza este contenido con el tuyo propio.",
+    
+    "feature_i18n": "Internacionalización",
+    "feature_i18n_desc": "Soporte para múltiples idiomas con traducciones basadas en JSON.",
+    
+    "feature_theme": "Sistema de Temas",
+    "feature_theme_desc": "Temas claro y oscuro con detección de preferencias del sistema.",
+    
+    "feature_responsive": "Diseño Responsivo",
+    "feature_responsive_desc": "Diseño adaptativo para todos los tamaños de pantalla y dispositivos.",
+    
+    "footer_about": "Acerca de Este Proyecto",
+    "footer_description": "Una plantilla HTML/CSS/JS reutilizable con capacidades de internacionalización y temas.",
+    
+    "footer_author": "Autor",
+    "footer_built_by": "Creado por Kilo Code",
+    "footer_contact": "Contacto",
+    
+    "footer_links": "Enlaces",
+    "footer_reviews": "Reseñas",
+    "footer_history": "Historia del Proyecto",
+    "footer_docs": "Documentación",
+    
+    "footer_copyright": "© 2024 Plantilla de Diseño i18n. Todos los derechos reservados.",
+    
+    "light_theme": "Tema claro",
+    "dark_theme": "Tema oscuro"
+}
