@@ -13,11 +13,13 @@ A reusable, embeddable HTML/CSS/JS layout template with internationalization (i1
 - **Fallback system**: Works even if JSON files fail to load
 
 ### 🌓 Theme System
-- **Light and dark themes**: Beautiful glass morphism design
+- **Pastel Breeze Light Theme**: Soft, airy design with pastel colors and gentle gradients
+- **Dark Theme**: Complementary dark theme with blue accents
 - **System preference detection**: Automatically detects user's system theme preference
 - **Manual theme toggle**: Button to switch between themes
 - **Persistent theme**: Theme choice saved in localStorage
 - **Smooth transitions**: CSS transitions for theme switching
+- **Glass morphism effects**: Translucent backgrounds with backdrop blur
 
 ### 📱 Responsive Design
 - **Mobile-first approach**: Optimized for all screen sizes
@@ -49,7 +51,8 @@ i18n-layout-template/
 │   │       ├── base.css                # Base styles and utilities
 │   │       ├── header.css              # Header component styles
 │   │       ├── footer.css              # Footer component styles
-│   │       └── responsive.css          # Responsive design rules
+│   │       ├── responsive.css          # Responsive design rules
+│   │       └── pastel-breeze.css       # Pastel Breeze theme styles
 │   ├── script/
 │   │   └── template/
 │   │       ├── i18n.js                 # Internationalization system
@@ -62,6 +65,23 @@ i18n-layout-template/
 │   │   └── ru.json                     # Russian translations
 │   └── img/                            # Images directory
 ```
+
+## 🎨 Color Palette
+
+### Pastel Breeze Light Theme
+- **Primary**: `#4A90E2` - Soft blue
+- **Secondary**: `#8E8E93` - Neutral gray
+- **Accent**: `#64D2FF` - Bright blue accent
+- **Background**: `#FBFBFB` - Almost white
+- **Text**: `#333333` - Soft black
+- **Borders**: `#E0E0E0` - Light gray
+- **Gradients**: Soft blue-to-peach gradients
+
+### Dark Theme
+- **Primary**: `#64D2FF` - Bright blue
+- **Background**: `#1A1A1A` - Dark gray
+- **Text**: `#F0F0F0` - Light gray
+- **Borders**: `#404040` - Dark gray borders
 
 ## 🚀 Quick Start
 
@@ -80,6 +100,7 @@ i18n-layout-template/
 <link rel="stylesheet" href="src/style/template/header.css">
 <link rel="stylesheet" href="src/style/template/footer.css">
 <link rel="stylesheet" href="src/style/template/responsive.css">
+<link rel="stylesheet" href="src/style/template/pastel-breeze.css">
 ```
 
 3. Include the JavaScript files:

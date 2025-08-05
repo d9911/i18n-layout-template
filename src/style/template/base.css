@@ -2,14 +2,14 @@
 
 /* Body and root styles */
 body {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--gradient-primary);
     background-attachment: fixed;
     min-height: 100vh;
     transition: all var(--transition-normal);
 }
 
 [data-theme="dark"] body {
-    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    background: var(--gradient-primary);
     background-attachment: fixed;
 }
 
@@ -123,6 +123,7 @@ body {
 .demo-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-xl);
+    background: var(--highlight-color);
 }
 
 .demo-card h3 {
@@ -367,13 +368,17 @@ body {
     position: absolute;
     top: -40px;
     left: 6px;
-    background: var(--bg-primary);
+    background: var(--glass-bg);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
     color: var(--text-primary);
     padding: 8px;
     text-decoration: none;
     border-radius: var(--radius-md);
     z-index: var(--z-tooltip);
     transition: top var(--transition-fast);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
 }
 
 .skip-link:focus {

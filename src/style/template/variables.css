@@ -1,41 +1,48 @@
-/* CSS Variables for i18n Layout Template */
+/* CSS Variables for i18n Layout Template - Pastel Breeze Theme */
 :root {
-    /* Colors - Light Theme */
-    --primary-color: #2563eb;
-    --secondary-color: #64748b;
-    --accent-color: #0ea5e9;
-    --success-color: #10b981;
-    --warning-color: #f59e0b;
-    --error-color: #ef4444;
+    /* Colors - Pastel Breeze Light Theme */
+    --primary-color: #4A90E2;      /* Мягкий голубой */
+    --secondary-color: #8E8E93;    /* Нейтральный серый */
+    --accent-color: #64D2FF;       /* Яркий голубой акцент */
+    --success-color: #34C759;      /* Зеленый */
+    --warning-color: #FF9500;      /* Оранжевый */
+    --error-color: #FF3B30;        /* Красный */
     
-    /* Background Colors - Light Theme */
-    --bg-primary: #ffffff;
-    --bg-secondary: #f8fafc;
-    --bg-tertiary: #f1f5f9;
-    --bg-overlay: rgba(255, 255, 255, 0.95);
+    /* Background Colors - Pastel Breeze */
+    --bg-primary: #FBFBFB;         /* Почти белый */
+    --bg-secondary: #F5F5F5;       /* Серо-белый фон */
+    --bg-tertiary: #F0F0F0;        /* Светло-серый */
+    --bg-overlay: rgba(251, 251, 251, 0.95);
     
-    /* Text Colors - Light Theme */
-    --text-primary: #1e293b;
-    --text-secondary: #64748b;
-    --text-tertiary: #94a3b8;
-    --text-inverse: #ffffff;
+    /* Text Colors - Pastel Breeze */
+    --text-primary: #333333;       /* Почти черный, но не режет глаз */
+    --text-secondary: #666666;     /* Для описаний, метаданных */
+    --text-tertiary: #999999;      /* Третичный текст */
+    --text-inverse: #FBFBFB;       /* Инвертированный текст */
     
-    /* Border Colors - Light Theme */
-    --border-primary: #e2e8f0;
-    --border-secondary: #cbd5e1;
+    /* Border Colors - Pastel Breeze */
+    --border-primary: #E0E0E0;     /* Светло-серая граница */
+    --border-secondary: #D0D0D0;   /* Вторичная граница */
     --border-focus: var(--primary-color);
     
-    /* Shadow Colors - Light Theme */
+    /* Shadow Colors - Pastel Breeze */
     --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
     
-    /* Glass Morphism - Light Theme */
-    --glass-bg: rgba(255, 255, 255, 0.25);
-    --glass-border: rgba(255, 255, 255, 0.18);
-    --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    /* Glass Morphism - Pastel Breeze */
+    --glass-bg: rgba(251, 251, 251, 0.25);
+    --glass-border: rgba(224, 224, 224, 0.18);
+    --glass-shadow: 0 8px 32px rgba(74, 144, 226, 0.15);
     --backdrop-blur: blur(10px);
+    
+    /* Pastel Breeze Specific Colors */
+    --gradient-primary: linear-gradient(135deg, #C6E7FF, #FFDDAE);
+    --gradient-secondary: linear-gradient(121deg, hsla(210, 100%, 23%, 0.05), hsla(216, 4%, 73%, 0.1));
+    --highlight-color: #D4F6FF;    /* Мятно-голубой для hover */
+    --shadow-soft: rgba(0, 0, 0, 0.05);
+    --shadow-tooltip: #B1B1B1;
     
     /* Typography */
     --font-family-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -118,31 +125,31 @@
     --z-toast: 1080;
 }
 
-/* Dark Theme Variables */
+/* Dark Theme Variables - Complementary to Pastel Breeze */
 [data-theme="dark"] {
     /* Colors - Dark Theme */
-    --primary-color: #3b82f6;
-    --secondary-color: #6b7280;
-    --accent-color: #06b6d4;
-    --success-color: #10b981;
-    --warning-color: #f59e0b;
-    --error-color: #ef4444;
+    --primary-color: #64D2FF;      /* Яркий голубой для темной темы */
+    --secondary-color: #8E8E93;    /* Нейтральный серый */
+    --accent-color: #4A90E2;       /* Мягкий голубой акцент */
+    --success-color: #34C759;      /* Зеленый */
+    --warning-color: #FF9500;      /* Оранжевый */
+    --error-color: #FF3B30;        /* Красный */
     
     /* Background Colors - Dark Theme */
-    --bg-primary: #0f172a;
-    --bg-secondary: #1e293b;
-    --bg-tertiary: #334155;
-    --bg-overlay: rgba(15, 23, 42, 0.95);
+    --bg-primary: #1A1A1A;         /* Темно-серый фон */
+    --bg-secondary: #2A2A2A;       /* Вторичный темный фон */
+    --bg-tertiary: #3A3A3A;        /* Третичный темный фон */
+    --bg-overlay: rgba(26, 26, 26, 0.95);
     
     /* Text Colors - Dark Theme */
-    --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --text-tertiary: #94a3b8;
-    --text-inverse: #0f172a;
+    --text-primary: #F0F0F0;       /* Светло-серый текст */
+    --text-secondary: #B0B0B0;     /* Вторичный текст */
+    --text-tertiary: #808080;      /* Третичный текст */
+    --text-inverse: #1A1A1A;       /* Инвертированный текст */
     
     /* Border Colors - Dark Theme */
-    --border-primary: #334155;
-    --border-secondary: #475569;
+    --border-primary: #404040;     /* Темно-серая граница */
+    --border-secondary: #505050;   /* Вторичная граница */
     --border-focus: var(--primary-color);
     
     /* Shadow Colors - Dark Theme */
@@ -152,10 +159,17 @@
     --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
     
     /* Glass Morphism - Dark Theme */
-    --glass-bg: rgba(15, 23, 42, 0.25);
-    --glass-border: rgba(248, 250, 252, 0.18);
-    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --glass-bg: rgba(26, 26, 26, 0.25);
+    --glass-border: rgba(240, 240, 240, 0.18);
+    --glass-shadow: 0 8px 32px rgba(100, 210, 255, 0.2);
     --backdrop-blur: blur(10px);
+    
+    /* Dark Theme Specific Colors */
+    --gradient-primary: linear-gradient(135deg, #2A2A2A, #1A1A1A);
+    --gradient-secondary: linear-gradient(121deg, hsla(210, 100%, 23%, 0.1), hsla(216, 4%, 73%, 0.05));
+    --highlight-color: #2A4A5A;    /* Темно-голубой для hover */
+    --shadow-soft: rgba(0, 0, 0, 0.3);
+    --shadow-tooltip: #606060;
 }
 
 /* Utility Classes */
