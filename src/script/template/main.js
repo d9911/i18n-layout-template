@@ -216,7 +216,7 @@ class LayoutTemplate {
     setupKeyboardNavigation() {
         // Add keyboard shortcuts
         document.addEventListener('keydown', (e) => {
-            // Ctrl/Cmd + Shift + T to toggle theme
+            // Ctrl/Cmd + Shift + T to TogT
             if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'T') {
                 e.preventDefault();
                 this.themeManager.toggleTheme();

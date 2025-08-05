@@ -103,7 +103,7 @@ class I18nManager {
         return {
             page_title: "Reusable Layout Template",
             site_title: "Your Project",
-            theme_toggle: "Toggle theme",
+            theme_toggle: "TogT",
             welcome_title: "Welcome to the Layout Template",
             welcome_description: "This is a reusable layout template with internationalization, theming, and responsive design.",
             feature_i18n: "Internationalization",

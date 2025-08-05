@@ -146,7 +146,7 @@ document.addEventListener('templateInitialized', (e) => {
     // Change language
     template.i18nManager.setLanguage('es');
     
-    // Toggle theme
+    // TogT
     template.themeManager.toggleTheme();
     
     // Get current breakpoint
