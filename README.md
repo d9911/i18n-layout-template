@@ -14,7 +14,7 @@ A reusable, embeddable HTML/CSS/JS layout template with internationalization (i1
 
 ### 🌓 Theme System
 - **Pastel Breeze Light Theme**: Soft, airy design with pastel colors and gentle gradients
-- **Dark Theme**: Complementary dark theme with blue accents
+- **Dark Glass Theme**: Enhanced dark theme with glassmorphism effects, neon accents, and atmospheric design
 - **System preference detection**: Automatically detects user's system theme preference
 - **Manual theme toggle**: Button to switch between themes
 - **Persistent theme**: Theme choice saved in localStorage
@@ -52,7 +52,8 @@ i18n-layout-template/
 │   │       ├── header.css              # Header component styles
 │   │       ├── footer.css              # Footer component styles
 │   │       ├── responsive.css          # Responsive design rules
-│   │       └── pastel-breeze.css       # Pastel Breeze theme styles
+│   │       ├── pastel-breeze.css       # Pastel Breeze theme styles
+│   │       └── theme-dark-glass.css    # Dark Glass theme styles
 │   ├── script/
 │   │   └── template/
 │   │       ├── i18n.js                 # Internationalization system
@@ -77,11 +78,25 @@ i18n-layout-template/
 - **Borders**: `#E0E0E0` - Light gray
 - **Gradients**: Soft blue-to-peach gradients
 
-### Dark Theme
-- **Primary**: `#64D2FF` - Bright blue
-- **Background**: `#1A1A1A` - Dark gray
-- **Text**: `#F0F0F0` - Light gray
-- **Borders**: `#404040` - Dark gray borders
+### Dark Glass Theme
+- **Primary**: `#8AB4F8` - Soft blue neon
+- **Secondary**: `#A48AFF` - Soft purple neon
+- **Accent**: `#64D2FF` - Bright cyan accent
+- **Background**: `#0e0e10` - Deep dark background
+- **Text**: `#EDEDED` - Soft white
+- **Borders**: `rgba(255, 255, 255, 0.15)` - Subtle white borders
+- **Glass Effects**: `rgba(255, 255, 255, 0.05)` - Very subtle white
+- **Glow Effects**: Blue and purple neon glows
+- **Gradients**: Multi-layered radial gradients for depth
+
+#### Dark Glass Theme Features
+- **Enhanced Glassmorphism**: Advanced backdrop blur effects (14px) with subtle transparency
+- **Neon Accent Colors**: Soft blue, purple, and cyan neon accents for interactive elements
+- **Multi-layered Backgrounds**: Complex radial gradients creating atmospheric depth
+- **Glow Effects**: Subtle inner and outer shadows with colored glows
+- **Atmospheric Design**: Elegant, futuristic appearance with smooth transitions
+- **Enhanced Interactivity**: Hover effects with brightness increase and glow expansion
+- **Cross-browser Support**: Fallback styles for browsers without backdrop-filter support
 
 ## 🚀 Quick Start
 
@@ -101,6 +116,7 @@ i18n-layout-template/
 <link rel="stylesheet" href="src/style/template/footer.css">
 <link rel="stylesheet" href="src/style/template/responsive.css">
 <link rel="stylesheet" href="src/style/template/pastel-breeze.css">
+<link rel="stylesheet" href="src/style/template/theme-dark-glass.css">
 ```
 
 3. Include the JavaScript files:
