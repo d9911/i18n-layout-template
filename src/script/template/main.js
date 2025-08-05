@@ -98,7 +98,9 @@ class LayoutTemplate {
         const languageSelect = document.getElementById('languageSelect');
         if (languageSelect) {
             languageSelect.addEventListener('change', (e) => {
-                this.i18nManager.setLanguage(e.target.value);
+                const lang = e.target.value;
+                this.i18nManager.setLanguage(lang);
+                localStorage.setItem('language', lang);
             });
         }
         

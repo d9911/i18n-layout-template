@@ -1,14 +1,13 @@
 /**
  * Theme Management System for Layout Template
- * Handles light/dark theme switching with system preference detection
+ * Handles light/dark theme switching with localStorage persistence
  */
 
 class ThemeManager {
     constructor() {
         this.currentTheme = 'light';
-        this.storageKey = 'i18n-layout-template-theme';
+        this.storageKey = 'theme';
         this.themes = ['light', 'dark'];
-        this.systemPreferenceQuery = window.matchMedia('(prefers-color-scheme: dark)');
         
         this.init();
     }
@@ -17,54 +16,33 @@ class ThemeManager {
      * Initialize the theme system
      */
     init() {
-        // Detect initial theme
-        this.currentTheme = this.detectTheme();
+        // Get saved theme from localStorage or default to light
+        const savedTheme = localStorage.getItem(this.storageKey);
+        this.currentTheme = savedTheme === 'dark' ? 'dark' : 'light';
         
-        // Apply the detected theme
+        // Apply the theme
         this.applyTheme(this.currentTheme);
         
         // Update theme toggle button
         this.updateThemeButton();
-        
-        // Listen for system preference changes
-        this.systemPreferenceQuery.addEventListener('change', (e) => {
-            // Only auto-switch if user hasn't manually set a preference
-            const storedTheme = localStorage.getItem(this.storageKey);
-            if (!storedTheme) {
-                const newTheme = e.matches ? 'dark' : 'light';
-                this.setTheme(newTheme, false); // Don't save to localStorage
-            }
-        });
         
         console.log(`Theme system initialized with theme: ${this.currentTheme}`);
     }
     
     /**
      * Detect the user's preferred theme
-     * Priority: localStorage > system preference > default (light)
+     * Priority: localStorage > default (light)
      */
     detectTheme() {
-        // Check localStorage first
-        const storedTheme = localStorage.getItem(this.storageKey);
-        if (storedTheme && this.themes.includes(storedTheme)) {
-            return storedTheme;
-        }
-        
-        // Check system preference
-        if (this.systemPreferenceQuery.matches) {
-            return 'dark';
-        }
-        
-        // Default to light theme
-        return 'light';
+        const savedTheme = localStorage.getItem(this.storageKey);
+        return savedTheme === 'dark' ? 'dark' : 'light';
     }
     
     /**
      * Set the current theme
      * @param {string} theme - The theme to set ('light' or 'dark')
-     * @param {boolean} saveToStorage - Whether to save the preference to localStorage
      */
-    setTheme(theme, saveToStorage = true) {
+    setTheme(theme) {
         if (!this.themes.includes(theme)) {
             console.warn(`Theme ${theme} is not supported`);
             return;
@@ -75,10 +53,8 @@ class ThemeManager {
         // Apply the theme
         this.applyTheme(theme);
         
-        // Save to localStorage if requested
-        if (saveToStorage) {
-            localStorage.setItem(this.storageKey, theme);
-        }
+        // Save to localStorage
+        localStorage.setItem(this.storageKey, theme);
         
         // Update theme toggle button
         this.updateThemeButton();
@@ -148,13 +124,22 @@ class ThemeManager {
             darkThemeText = i18n.getTranslation('dark_theme') || darkThemeText;
         }
         
+        // Find the theme icon span
+        let iconSpan = button.querySelector('.theme-icon');
+        if (!iconSpan) {
+            // Create icon span if it doesn't exist
+            iconSpan = document.createElement('span');
+            iconSpan.className = 'theme-icon';
+            button.appendChild(iconSpan);
+        }
+        
         // Update button based on current theme
         if (this.currentTheme === 'dark') {
-            button.textContent = '☀️';
+            iconSpan.textContent = '☀️';
             button.title = lightThemeText;
             button.setAttribute('aria-label', lightThemeText);
         } else {
-            button.textContent = '🌙';
+            iconSpan.textContent = '🌙';
             button.title = darkThemeText;
             button.setAttribute('aria-label', darkThemeText);
         }
@@ -196,13 +181,6 @@ class ThemeManager {
     }
     
     /**
-     * Get system preference
-     */
-    getSystemPreference() {
-        return this.systemPreferenceQuery.matches ? 'dark' : 'light';
-    }
-    
-    /**
      * Check if user has manually set a theme preference
      */
     hasUserPreference() {
@@ -210,12 +188,11 @@ class ThemeManager {
     }
     
     /**
-     * Clear user preference and use system preference
+     * Clear user preference
      */
     clearUserPreference() {
         localStorage.removeItem(this.storageKey);
-        const systemTheme = this.getSystemPreference();
-        this.setTheme(systemTheme, false);
+        this.setTheme('light');
     }
     
     /**

@@ -214,6 +214,10 @@
     transform: translateY(-2px) rotate(180deg);
 }
 
+[data-theme="dark"] .theme-icon {
+    filter: drop-shadow(0 0 4px rgba(138, 180, 248, 0.3));
+}
+
 /* Enhanced Language Select */
 [data-theme="dark"] .language-select {
     background: rgba(255, 255, 255, 0.05);
@@ -235,10 +239,42 @@
 }
 
 [data-theme="dark"] .language-select option {
-    background: rgba(26, 26, 29, 0.95);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    color: var(--text-primary);
+    background: var(--bg-secondary) ;
+    color: var(--text-primary) ;
+    border: 1px solid var(--border-primary) ;
+    border-radius: var(--radius-lg) ;
+    box-shadow: var(--shadow-sm) ;
+}
+
+[data-theme="dark"] .language-select option:hover {
+    background: var(--highlight-color) ;
+    color: var(--text-primary) ;
+    border-color: var(--primary-color) ;
+    box-shadow: var(--shadow-md) ;
+}
+
+[data-theme="dark"] .language-select option:checked {
+    background: var(--primary-color) ;
+    color: var(--text-inverse) ;
+    border-color: var(--primary-color) ;
+    box-shadow: 0 2px 8px rgba(138, 180, 248, 0.4) ;
+}
+
+/* Dark theme scrollable textarea styles */
+[data-theme="dark"] .scrollable-textarea::-webkit-scrollbar-thumb {
+    background: var(--border-primary);
+}
+
+[data-theme="dark"] .scrollable-textarea::-webkit-scrollbar-thumb:hover {
+    background: var(--border-secondary);
+}
+
+[data-theme="dark"] .auto-scroll-textarea::-webkit-scrollbar-thumb {
+    background: var(--border-primary);
+}
+
+[data-theme="dark"] .auto-scroll-textarea::-webkit-scrollbar-thumb:hover {
+    background: var(--border-secondary);
 }
 
 /* Enhanced Skip Link */

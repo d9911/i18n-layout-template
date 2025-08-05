@@ -8,7 +8,7 @@ class I18nManager {
         this.currentLang = 'en';
         this.translations = {};
         this.supportedLanguages = ['en', 'es', 'ru'];
-        this.storageKey = 'i18n-layout-template-language';
+        this.storageKey = 'language';
         this.fallbackLang = 'en';
         
         this.init();
@@ -19,8 +19,9 @@ class I18nManager {
      */
     async init() {
         try {
-            // Detect initial language
-            this.currentLang = this.detectLanguage();
+            // Get saved language from localStorage or default to 'en'
+            const savedLanguage = localStorage.getItem(this.storageKey) || 'en';
+            this.currentLang = this.supportedLanguages.includes(savedLanguage) ? savedLanguage : 'en';
             
             // Load translations for all supported languages
             await this.loadAllTranslations();
@@ -42,23 +43,16 @@ class I18nManager {
     
     /**
      * Detect the user's preferred language
-     * Priority: localStorage > browser language > fallback
+     * Priority: localStorage > default (en)
      */
     detectLanguage() {
-        // Check localStorage first
-        const storedLang = localStorage.getItem(this.storageKey);
-        if (storedLang && this.supportedLanguages.includes(storedLang)) {
-            return storedLang;
-        }
-        
-        // Check browser language
+        const savedLanguage = localStorage.getItem(this.storageKey) || 'en';
+        return this.supportedLanguages.includes(savedLanguage) ? savedLanguage : 'en';
+                // Check browser language
         const browserLang = navigator.language.split('-')[0];
         if (this.supportedLanguages.includes(browserLang)) {
             return browserLang;
         }
-        
-        // Fallback to default language
-        return this.fallbackLang;
     }
     
     /**
