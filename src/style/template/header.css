@@ -113,33 +113,33 @@
 }
 
 .language-select option {
-    background: var(--bg-primary) ;
-    color: var(--text-primary) ;
-    padding: var(--space-3) var(--space-4) ;
-    font-size: var(--text-sm) ;
-    font-weight: var(--font-medium) ;
-    font-family: var(--font-family-sans) ;
-    border: 1px solid var(--border-primary) ;
-    border-radius: var(--radius-lg) ;
-    margin: var(--space-1) ;
-    transition: all var(--transition-normal) ;
-    box-shadow: var(--shadow-sm) ;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    font-family: var(--font-family-sans);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    margin: var(--space-1);
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-sm);
 }
 
 .language-select option:hover {
-    background: var(--highlight-color) ;
-    color: var(--text-primary) ;
-    border-color: var(--primary-color) ;
-    transform: translateX(4px) ;
-    box-shadow: var(--shadow-md) ;
+    background: var(--highlight-color);
+    color: var(--text-primary);
+    border-color: var(--primary-color);
+    transform: translateX(4px);
+    box-shadow: var(--shadow-md);
 }
 
 .language-select option:checked {
-    background: var(--primary-color) ;
-    color: var(--text-inverse) ;
-    font-weight: var(--font-semibold) ;
-    border-color: var(--primary-color) ;
-    box-shadow: 0 2px 8px rgba(74, 144, 226, 0.3) ;
+    background: var(--primary-color);
+    color: var(--text-inverse);
+    font-weight: var(--font-semibold);
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(74, 144, 226, 0.3);
 }
 
 /* Theme toggle button */
@@ -272,15 +272,15 @@
         padding: var(--space-3);
         gap: var(--space-3);
     }
-    
+
     .logo {
         font-size: var(--text-xl);
     }
-    
+
     .nav-controls {
         gap: var(--space-2);
     }
-    
+
     .language-select {
         min-width: 100px;
         font-size: var(--text-xs);
@@ -288,18 +288,18 @@
         padding-right: var(--space-8);
         background-size: 14px;
     }
-    
+
     .theme-toggle {
         width: 44px;
         height: 44px;
         font-size: var(--text-lg);
     }
-    
+
     /* Hide navigation menu on mobile (show mobile menu button instead) */
     .nav-menu {
         display: none;
     }
-    
+
     .mobile-menu-button {
         display: flex;
     }
@@ -310,11 +310,11 @@
         padding: var(--space-2);
         gap: var(--space-2);
     }
-    
+
     .logo {
         font-size: var(--text-lg);
     }
-    
+
     .language-select {
         min-width: 80px;
         font-size: var(--text-xs);
@@ -322,7 +322,7 @@
         padding-right: var(--space-6);
         background-size: 12px;
     }
-    
+
     .theme-toggle {
         width: 40px;
         height: 40px;
@@ -338,7 +338,7 @@
         gap: var(--space-3);
         text-align: center;
     }
-    
+
     .nav-controls {
         justify-content: center;
     }
@@ -349,7 +349,7 @@
     .template-header {
         border-bottom: 2px solid var(--border-primary);
     }
-    
+
     .language-select,
     .theme-toggle {
         border: 2px solid var(--border-primary);
@@ -361,7 +361,7 @@
     .theme-toggle:hover {
         transform: translateY(-2px);
     }
-    
+
     .language-select:hover {
         transform: translateY(-2px);
     }
