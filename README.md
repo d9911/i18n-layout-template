@@ -5,6 +5,7 @@ A reusable, embeddable HTML/CSS/JS layout template with internationalization (i1
 ## ✨ Features
 
 ### 🌍 Internationalization (i18n)
+
 - **Three supported languages**: English, Spanish, Russian
 - **Automatic language detection**: Detects user's browser language on first load
 - **Manual language switching**: Dropdown selector to override language
@@ -13,6 +14,7 @@ A reusable, embeddable HTML/CSS/JS layout template with internationalization (i1
 - **Fallback system**: Works even if JSON files fail to load
 
 ### 🌓 Theme System
+
 - **Pastel Breeze Light Theme**: Soft, airy design with pastel colors and gentle gradients
 - **Dark Glass Theme**: Enhanced dark theme with glassmorphism effects, neon accents, and atmospheric design
 - **System preference detection**: Automatically detects user's system theme preference
@@ -22,6 +24,7 @@ A reusable, embeddable HTML/CSS/JS layout template with internationalization (i1
 - **Glass morphism effects**: Translucent backgrounds with backdrop blur
 
 ### 📱 Responsive Design
+
 - **Mobile-first approach**: Optimized for all screen sizes
 - **Specific breakpoints**:
   - Mobile Small: iPhone 6-8 (375px)
@@ -32,6 +35,7 @@ A reusable, embeddable HTML/CSS/JS layout template with internationalization (i1
 - **Accessibility**: WCAG compliant with keyboard navigation
 
 ### 🎨 Modern Design
+
 - **Glass morphism effects**: Translucent backgrounds with backdrop blur
 - **CSS custom properties**: Easy theming and customization
 - **Semantic HTML5**: Proper structure with header, main, footer
@@ -70,6 +74,7 @@ i18n-layout-template/
 ## 🎨 Color Palette
 
 ### Pastel Breeze Light Theme
+
 - **Primary**: `#4A90E2` - Soft blue
 - **Secondary**: `#8E8E93` - Neutral gray
 - **Accent**: `#64D2FF` - Bright blue accent
@@ -79,6 +84,7 @@ i18n-layout-template/
 - **Gradients**: Soft blue-to-peach gradients
 
 ### Dark Glass Theme
+
 - **Primary**: `#8AB4F8` - Soft blue neon
 - **Secondary**: `#A48AFF` - Soft purple neon
 - **Accent**: `#64D2FF` - Bright cyan accent
@@ -90,6 +96,7 @@ i18n-layout-template/
 - **Gradients**: Multi-layered radial gradients for depth
 
 #### Dark Glass Theme Features
+
 - **Enhanced Glassmorphism**: Advanced backdrop blur effects (14px) with subtle transparency
 - **Neon Accent Colors**: Soft blue, purple, and cyan neon accents for interactive elements
 - **Multi-layered Backgrounds**: Complex radial gradients creating atmospheric depth
@@ -101,25 +108,29 @@ i18n-layout-template/
 ## 🚀 Quick Start
 
 ### Option 1: Direct Use
+
 1. Download or clone this repository
 2. Open `index.html` in a web browser
 3. The template will automatically detect your language and theme preferences
 
 ### Option 2: Integration into Existing Project
+
 1. Copy the `src/` directory to your project
 2. Include the CSS files in your HTML:
+
 ```html
-<link rel="stylesheet" href="src/style/template/variables.css">
-<link rel="stylesheet" href="src/style/template/reset.css">
-<link rel="stylesheet" href="src/style/template/base.css">
-<link rel="stylesheet" href="src/style/template/header.css">
-<link rel="stylesheet" href="src/style/template/footer.css">
-<link rel="stylesheet" href="src/style/template/responsive.css">
-<link rel="stylesheet" href="src/style/template/pastel-breeze.css">
-<link rel="stylesheet" href="src/style/template/theme-dark-glass.css">
+<link rel="stylesheet" href="src/style/template/variables.css" />
+<link rel="stylesheet" href="src/style/template/reset.css" />
+<link rel="stylesheet" href="src/style/template/base.css" />
+<link rel="stylesheet" href="src/style/template/header.css" />
+<link rel="stylesheet" href="src/style/template/footer.css" />
+<link rel="stylesheet" href="src/style/template/responsive.css" />
+<link rel="stylesheet" href="src/style/template/pastel-breeze.css" />
+<link rel="stylesheet" href="src/style/template/theme-dark-glass.css" />
 ```
 
 3. Include the JavaScript files:
+
 ```html
 <script src="src/script/template/i18n.js"></script>
 <script src="src/script/template/theme.js"></script>
@@ -132,62 +143,73 @@ i18n-layout-template/
 ## 🛠️ Customization
 
 ### Adding New Languages
+
 1. Create a new JSON file in `src/i18n/` (e.g., `fr.json`)
 2. Add all translation keys with French translations
 3. Update the supported languages in `src/script/template/i18n.js`:
+
 ```javascript
 this.supportedLanguages = ['en', 'es', 'ru', 'fr'];
 ```
+
 4. Add the language option to the HTML select:
+
 ```html
 <option value="fr">Français</option>
 ```
 
 ### Customizing Themes
+
 Edit CSS custom properties in `src/style/template/variables.css`:
+
 ```css
 :root {
-    --primary-color: #your-color;
-    --glass-bg: rgba(255, 255, 255, 0.25);
-    /* ... other variables */
+  --primary-color: #your-color;
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  /* ... other variables */
 }
 ```
 
 ### Modifying Content
+
 Replace the demo content in `index.html` with your own:
+
 - Update the logo/site title
 - Replace the main content section
 - Customize footer information
 - Add your own navigation items
 
 ### Responsive Breakpoints
+
 Modify breakpoints in `src/script/template/responsive.js`:
+
 ```javascript
 this.breakpoints = {
-    'mobile-small': 375,
-    'mobile-large': 414,
-    'tablet': 768,
-    'desktop': 1024,
-    // Add your custom breakpoints
+  'mobile-small': 375,
+  'mobile-large': 414,
+  tablet: 768,
+  desktop: 1024,
+  // Add your custom breakpoints
 };
 ```
 
 ## 🎯 Usage Examples
 
 ### Accessing the Template API
+
 ```javascript
 // Wait for template to initialize
-document.addEventListener('templateInitialized', (e) => {
-    const template = e.detail;
-    
-    // Change language
-    template.i18nManager.setLanguage('es');
-    
-    // TogT
-    template.themeManager.toggleTheme();
-    
-    // Get current breakpoint
-    console.log(template.responsiveManager.getCurrentBreakpoint());
+document.addEventListener('templateInitialized', e => {
+  const template = e.detail;
+
+  // Change language
+  template.i18nManager.setLanguage('es');
+
+  // TogT
+  template.themeManager.toggleTheme();
+
+  // Get current breakpoint
+  console.log(template.responsiveManager.getCurrentBreakpoint());
 });
 
 // Or use the global instance
@@ -196,20 +218,21 @@ window.layoutTemplate.setTheme('dark');
 ```
 
 ### Listening to Events
+
 ```javascript
 // Language changes
-document.addEventListener('languageChanged', (e) => {
-    console.log('Language changed to:', e.detail.language);
+document.addEventListener('languageChanged', e => {
+  console.log('Language changed to:', e.detail.language);
 });
 
 // Theme changes
-document.addEventListener('themeChanged', (e) => {
-    console.log('Theme changed to:', e.detail.theme);
+document.addEventListener('themeChanged', e => {
+  console.log('Theme changed to:', e.detail.theme);
 });
 
 // Breakpoint changes
-document.addEventListener('breakpointChanged', (e) => {
-    console.log('Breakpoint changed to:', e.detail.breakpoint);
+document.addEventListener('breakpointChanged', e => {
+  console.log('Breakpoint changed to:', e.detail.breakpoint);
 });
 ```
 
@@ -240,13 +263,16 @@ document.addEventListener('breakpointChanged', (e) => {
 ## 🔧 Development
 
 ### Local Development
+
 1. Clone the repository
 2. Open `index.html` in a web browser
 3. Make changes to CSS/JS files
 4. Refresh browser to see changes
 
 ### Building for Production
+
 The template is ready for production as-is. For optimization:
+
 1. Minify CSS and JavaScript files
 2. Optimize images
 3. Enable gzip compression on your server
