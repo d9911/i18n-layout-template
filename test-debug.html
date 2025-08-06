@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Debug Test</title>
+
+    <!-- Template CSS -->
+    <link rel="stylesheet" href="src/style/base/variables.css" />
+    <link rel="stylesheet" href="src/style/base/reset.css" />
+    <link rel="stylesheet" href="src/style/base/base.css" />
+    <link rel="stylesheet" href="src/style/base/utilities.css" />
+    <link rel="stylesheet" href="src/style/components/header.css" />
+    <link rel="stylesheet" href="src/style/components/footer.css" />
+    <link rel="stylesheet" href="src/style/base/responsive.css" />
+    <link rel="stylesheet" href="src/style/themes/pastel-breeze.css" />
+    <link rel="stylesheet" href="src/style/themes/theme-dark-glass.css" />
+
+    <!-- Template JavaScript -->
+    <script defer src="src/script/core/utils.js"></script>
+    <script defer src="src/script/core/i18n.js"></script>
+    <script defer src="src/script/core/theme.js"></script>
+    <script defer src="src/script/core/responsive.js"></script>
+  </head>
+
+  <body>
+    <!-- Header Component -->
+    <header class="template-header">
+      <div class="header-container">
+        <div class="logo-section">
+          <h1 class="logo" data-i18n="site_title">Debug Test</h1>
+        </div>
+
+        <nav class="header-nav">
+          <div class="nav-controls">
+            <!-- Language Switcher -->
+            <div class="language-controls">
+              <select class="language-select" id="language-select">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="ru">Русский</option>
+              </select>
+            </div>
+
+            <!-- Theme Toggle -->
+            <button class="theme-toggle" id="theme-toggle" title="Toggle theme">
+              <span class="theme-toggle__icon">🌙</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="template-main">
+      <div class="main-container">
+        <section class="content-section">
+          <h2 data-i18n="welcome_title">Debug Test</h2>
+          <p data-i18n="welcome_description">Testing i18n and theme functionality.</p>
+
+          <div class="demo-cards">
+            <div class="demo-card">
+              <h3 class="demo-card__title" data-i18n="feature_i18n">Internationalization</h3>
+              <p class="demo-card__description" data-i18n="feature_i18n_desc">Support for multiple languages with JSON-based translations.</p>
+            </div>
+            <div class="demo-card">
+              <h3 class="demo-card__title" data-i18n="feature_theme">Theme System</h3>
+              <p class="demo-card__description" data-i18n="feature_theme_desc">Light and dark themes with system preference detection.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      // Debug script
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('DOM loaded');
+
+        // Test i18n
+        setTimeout(() => {
+          console.log('Testing i18n...');
+          console.log('window.i18nManager:', window.i18nManager);
+          console.log('window.themeManager:', window.themeManager);
+
+          if (window.i18nManager) {
+            console.log('i18nManager methods:', Object.getOwnPropertyNames(Object.getPrototypeOf(window.i18nManager)));
+            console.log('Current language:', window.i18nManager.getCurrentLanguage());
+          }
+
+          if (window.themeManager) {
+            console.log('themeManager methods:', Object.getOwnPropertyNames(Object.getPrototypeOf(window.themeManager)));
+            console.log('Current theme:', window.themeManager.getCurrentTheme());
+          }
+        }, 1000);
+
+        // Test language selector
+        const languageSelect = document.getElementById('language-select');
+        if (languageSelect) {
+          languageSelect.addEventListener('change', e => {
+            console.log('Language changed to:', e.target.value);
+            if (window.i18nManager) {
+              window.i18nManager.setLanguage(e.target.value);
+            }
+          });
+        }
+
+        // Test theme toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        if (themeToggle) {
+          themeToggle.addEventListener('click', () => {
+            console.log('Theme toggle clicked');
+            if (window.themeManager) {
+              window.themeManager.toggleTheme();
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

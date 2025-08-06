@@ -1,274 +1,301 @@
 /**
- * Internationalization (i18n) System for Layout Template
- * Handles language detection, loading, and content updates
+ * Файл: i18n.js
+ * Назначение: Управление интернационализацией (i18n) - определение языка, загрузка переводов, обновление контента
+ * Зависимости: variables.css, utils.js
  */
 
 class I18nManager {
   constructor() {
-    this.currentLang = 'en';
+    this.currentLanguage = 'en';
     this.translations = {};
     this.supportedLanguages = ['en', 'es', 'ru'];
     this.storageKey = 'language';
-    this.fallbackLang = 'en';
+    this.fallbackLanguage = 'en';
 
-    this.init();
+    this.initialize();
   }
 
   /**
-   * Initialize the i18n system
+   * Инициализация системы i18n
    */
-  async init() {
+  async initialize() {
     try {
-      // Get saved language from localStorage or default to 'en'
+      // Получаем сохраненный язык из localStorage или используем 'en' по умолчанию
       const savedLanguage = localStorage.getItem(this.storageKey) || 'en';
-      this.currentLang = this.supportedLanguages.includes(savedLanguage) ? savedLanguage : 'en';
+      this.currentLanguage = this.supportedLanguages.includes(savedLanguage) ? savedLanguage : 'en';
 
-      // Load translations for all supported languages
+      // Загружаем переводы для всех поддерживаемых языков
       await this.loadAllTranslations();
 
-      // Update content with current language
+      // Обновляем контент с текущим языком
       this.updateContent();
 
-      // Update language selector
-      this.updateLanguageSelect();
+      // Обновляем селектор языка
+      this.updateLanguageSelector();
 
-      console.log(`i18n initialized with language: ${this.currentLang}`);
+      console.log(`i18n initialized with language: ${this.currentLanguage}`);
     } catch (error) {
       console.error('Failed to initialize i18n system:', error);
-      // Use fallback language if initialization fails
-      this.currentLang = this.fallbackLang;
+      // Используем fallback язык если инициализация не удалась
+      this.currentLanguage = this.fallbackLanguage;
       this.updateContent();
     }
   }
 
   /**
-   * Detect the user's preferred language
-   * Priority: localStorage > default (en)
+   * Определение предпочитаемого языка пользователя
+   * Приоритет: localStorage > браузер > по умолчанию (en)
    */
-  detectLanguage() {
+  detectUserLanguage() {
     const savedLanguage = localStorage.getItem(this.storageKey) || 'en';
-    return this.supportedLanguages.includes(savedLanguage) ? savedLanguage : 'en';
-    // Check browser language
-    const browserLang = navigator.language.split('-')[0];
-    if (this.supportedLanguages.includes(browserLang)) {
-      return browserLang;
+    if (this.supportedLanguages.includes(savedLanguage)) {
+      return savedLanguage;
     }
+
+    // Проверяем язык браузера
+    const browserLanguage = navigator.language.split('-')[0];
+    if (this.supportedLanguages.includes(browserLanguage)) {
+      return browserLanguage;
+    }
+
+    return 'en';
   }
 
   /**
-   * Load translations for all supported languages
+   * Загрузка переводов для всех поддерживаемых языков
    */
   async loadAllTranslations() {
-    const loadPromises = this.supportedLanguages.map(lang => this.loadTranslation(lang));
-
+    const loadPromises = this.supportedLanguages.map(lang => this.loadTranslationFile(lang));
     await Promise.all(loadPromises);
   }
 
   /**
-   * Load translation file for a specific language
+   * Загрузка файла переводов для конкретного языка
    */
-  async loadTranslation(lang) {
+  async loadTranslationFile(languageCode) {
     try {
-      const response = await fetch(`src/i18n/${lang}.json`);
+      const response = await fetch(`src/i18n/${languageCode}.json`);
       if (!response.ok) {
-        throw new Error(`Failed to load ${lang}.json: ${response.status}`);
+        throw new Error(`Failed to load ${languageCode}.json: ${response.status}`);
       }
 
       const translations = await response.json();
-      this.translations[lang] = translations;
+      this.translations[languageCode] = translations;
 
-      console.log(`Loaded translations for ${lang}`);
+      console.log(`Loaded translations for ${languageCode}`);
     } catch (error) {
-      console.error(`Failed to load translations for ${lang}:`, error);
+      console.error(`Failed to load translations for ${languageCode}:`, error);
 
-      // Provide fallback translations
-      if (lang === this.fallbackLang) {
-        this.translations[lang] = this.getFallbackTranslations();
+      // Предоставляем fallback переводы
+      if (languageCode === this.fallbackLanguage) {
+        this.translations[languageCode] = this.getFallbackTranslations();
       }
     }
   }
 
   /**
-   * Get fallback translations (English) in case JSON loading fails
+   * Получение fallback переводов (английский) в случае неудачи загрузки JSON
    */
   getFallbackTranslations() {
     return {
       page_title: 'Reusable Layout Template',
       site_title: 'Your Project',
-      theme_toggle: 'TogT',
+      theme_toggle: 'Toggle Theme',
       welcome_title: 'Welcome to the Layout Template',
       welcome_description: 'This is a reusable layout template with internationalization, theming, and responsive design.',
-      feature_i18n: 'Internationalization',
-      feature_i18n_desc: 'Support for multiple languages with JSON-based translations.',
-      feature_theme: 'Theme System',
-      feature_theme_desc: 'Light and dark themes with system preference detection.',
-      feature_responsive: 'Responsive Design',
-      feature_responsive_desc: 'Adaptive layout for all screen sizes and devices.',
-      footer_about: 'About This Project',
-      footer_description: 'A reusable HTML/CSS/JS layout template with internationalization and theming capabilities.',
-      footer_author: 'Author',
-      footer_built_by: 'Built by Kilo Code',
-      footer_contact: 'Contact',
-      footer_links: 'Links',
-      footer_reviews: 'Reviews',
-      footer_history: 'Project History',
-      footer_docs: 'Documentation',
-      footer_copyright: '© 2024 i18n Layout Template. All rights reserved.',
-      light_theme: 'Light theme',
-      dark_theme: 'Dark theme',
+      features_title: 'Features',
+      features_description: 'Explore the key features of this template.',
+      i18n_title: 'Internationalization',
+      i18n_description: 'Support for multiple languages with easy translation management.',
+      theme_title: 'Theme System',
+      theme_description: 'Multiple themes with smooth transitions and user preferences.',
+      responsive_title: 'Responsive Design',
+      responsive_description: 'Fully responsive layout that works on all devices.',
+      accessibility_title: 'Accessibility',
+      accessibility_description: 'Built with accessibility in mind, following WCAG guidelines.',
+      footer_copyright: '© 2024 Your Project. All rights reserved.',
+      footer_contact: 'Contact Us',
+      footer_about: 'About',
+      footer_privacy: 'Privacy Policy',
+      footer_terms: 'Terms of Service',
+      nav_home: 'Home',
+      nav_features: 'Features',
+      nav_about: 'About',
+      nav_contact: 'Contact',
+      language_select: 'Select Language',
+      language_en: 'English',
+      language_es: 'Español',
+      language_ru: 'Русский',
     };
   }
 
   /**
-   * Set the current language and update content
+   * Установка нового языка
    */
-  async setLanguage(lang) {
-    if (!this.supportedLanguages.includes(lang)) {
-      console.warn(`Language ${lang} is not supported`);
-      return;
+  async setLanguage(languageCode) {
+    if (!this.supportedLanguages.includes(languageCode)) {
+      console.warn(`Language ${languageCode} is not supported`);
+      return false;
     }
 
-    this.currentLang = lang;
+    try {
+      // Загружаем переводы если они еще не загружены
+      if (!this.translations[languageCode]) {
+        await this.loadTranslationFile(languageCode);
+      }
 
-    // Save to localStorage
-    localStorage.setItem(this.storageKey, lang);
+      this.currentLanguage = languageCode;
+      localStorage.setItem(this.storageKey, languageCode);
 
-    // Update content
-    this.updateContent();
-    this.updateLanguageSelect();
+      // Обновляем контент
+      this.updateContent();
+      this.updateLanguageSelector();
 
-    // Update page title
-    this.updatePageTitle();
+      // Отправляем событие изменения языка
+      this.dispatchLanguageChangeEvent();
 
-    // Dispatch language change event
-    this.dispatchLanguageChangeEvent();
-
-    console.log(`Language changed to: ${lang}`);
+      console.log(`Language changed to: ${languageCode}`);
+      return true;
+    } catch (error) {
+      console.error(`Failed to set language to ${languageCode}:`, error);
+      return false;
+    }
   }
 
   /**
-   * Update all content with current language translations
+   * Обновление контента на странице
    */
   updateContent() {
-    const currentTranslations = this.translations[this.currentLang] || this.translations[this.fallbackLang] || {};
+    const translations = this.getCurrentTranslations();
+    if (!translations) return;
 
-    // Update elements with data-i18n attribute
+    // Обновляем все элементы с data-i18n атрибутом
     const elements = document.querySelectorAll('[data-i18n]');
     elements.forEach(element => {
       const key = element.getAttribute('data-i18n');
       const translation = this.getTranslation(key);
-
       if (translation) {
-        element.textContent = translation;
-      } else {
-        console.warn(`No translation found for key: ${key} in language: ${this.currentLang}`);
+        if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+          element.placeholder = translation;
+        } else {
+          element.textContent = translation;
+        }
       }
     });
 
-    // Update placeholders
-    const placeholderElements = document.querySelectorAll('[data-i18n-placeholder]');
-    placeholderElements.forEach(element => {
-      const key = element.getAttribute('data-i18n-placeholder');
-      const translation = this.getTranslation(key);
-
-      if (translation) {
-        element.placeholder = translation;
-      }
-    });
-
-    // Update titles
-    const titleElements = document.querySelectorAll('[data-i18n-title]');
-    titleElements.forEach(element => {
-      const key = element.getAttribute('data-i18n-title');
-      const translation = this.getTranslation(key);
-
-      if (translation) {
-        element.title = translation;
-      }
-    });
+    // Обновляем заголовок страницы
+    this.updatePageTitle();
   }
 
   /**
-   * Update the page title
+   * Обновление заголовка страницы
    */
   updatePageTitle() {
-    const pageTitle = this.getTranslation('page_title');
-    if (pageTitle) {
-      document.title = pageTitle;
+    const translations = this.getCurrentTranslations();
+    if (translations && translations.page_title) {
+      document.title = translations.page_title;
     }
   }
 
   /**
-   * Update the language selector to reflect current language
+   * Обновление селектора языка
    */
-  updateLanguageSelect() {
-    const select = document.getElementById('languageSelect');
-    if (select) {
-      select.value = this.currentLang;
+  updateLanguageSelector() {
+    const languageSelect = document.getElementById('language-select');
+    if (languageSelect) {
+      languageSelect.value = this.currentLanguage;
     }
   }
 
   /**
-   * Get translation for a specific key
+   * Получение перевода по ключу
    */
   getTranslation(key) {
-    const currentTranslations = this.translations[this.currentLang];
-
-    if (currentTranslations && currentTranslations[key]) {
-      return currentTranslations[key];
+    const translations = this.getCurrentTranslations();
+    if (!translations) {
+      console.warn(`No translations available for language: ${this.currentLanguage}`);
+      return key;
     }
 
-    // Fallback to default language
-    const fallbackTranslations = this.translations[this.fallbackLang];
-    if (fallbackTranslations && fallbackTranslations[key]) {
-      return fallbackTranslations[key];
+    const translation = translations[key];
+    if (translation === undefined) {
+      console.warn(`Translation key not found: ${key}`);
+      return key;
     }
 
-    return null;
+    return translation;
   }
 
   /**
-   * Get all translations for current language
+   * Получение текущих переводов
    */
   getCurrentTranslations() {
-    return this.translations[this.currentLang] || this.translations[this.fallbackLang] || {};
+    return this.translations[this.currentLanguage] || this.translations[this.fallbackLanguage];
   }
 
   /**
-   * Dispatch language change event for other components to listen to
+   * Отправка события изменения языка
    */
   dispatchLanguageChangeEvent() {
     const event = new CustomEvent('languageChanged', {
       detail: {
-        language: this.currentLang,
+        language: this.currentLanguage,
         translations: this.getCurrentTranslations(),
       },
     });
-
     document.dispatchEvent(event);
   }
 
   /**
-   * Get current language
+   * Получение текущего языка
    */
   getCurrentLanguage() {
-    return this.currentLang;
+    return this.currentLanguage;
   }
 
   /**
-   * Get supported languages
+   * Получение списка поддерживаемых языков
    */
   getSupportedLanguages() {
     return [...this.supportedLanguages];
   }
 
   /**
-   * Check if a language is supported
+   * Проверка поддержки языка
    */
-  isLanguageSupported(lang) {
-    return this.supportedLanguages.includes(lang);
+  isLanguageSupported(languageCode) {
+    return this.supportedLanguages.includes(languageCode);
+  }
+
+  /**
+   * Получение информации о языке
+   */
+  getLanguageInfo(languageCode) {
+    const languageNames = {
+      en: 'English',
+      es: 'Español',
+      ru: 'Русский',
+    };
+
+    return {
+      code: languageCode,
+      name: languageNames[languageCode] || languageCode,
+      isSupported: this.isLanguageSupported(languageCode),
+    };
   }
 }
 
-// Export for use in other modules
+// Создаем глобальный экземпляр
+const i18nManager = new I18nManager();
+
+// Экспортируем в глобальную область видимости
+window.i18nManager = i18nManager;
 window.I18nManager = I18nManager;
+
+// Экспортируем для использования в других модулях
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    I18nManager,
+    i18nManager,
+  };
+}

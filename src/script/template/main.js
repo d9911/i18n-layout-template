@@ -49,17 +49,10 @@ class LayoutTemplate {
    * Initialize all manager systems
    */
   async initializeManagers() {
-    // Initialize i18n system first (other systems may depend on it)
-    this.i18nManager = new I18nManager();
-    window.i18nManager = this.i18nManager;
-
-    // Initialize theme system
-    this.themeManager = new ThemeManager();
-    window.themeManager = this.themeManager;
-
-    // Initialize responsive system
-    this.responsiveManager = new ResponsiveManager();
-    window.responsiveManager = this.responsiveManager;
+    // Use existing global instances
+    this.i18nManager = window.i18nManager;
+    this.themeManager = window.themeManager;
+    this.responsiveManager = window.responsiveManager;
 
     // Wait for i18n to fully load
     await this.waitForI18nLoad();
@@ -94,7 +87,7 @@ class LayoutTemplate {
    */
   setupEventListeners() {
     // Language selector
-    const languageSelect = document.getElementById('languageSelect');
+    const languageSelect = document.getElementById('language-select');
     if (languageSelect) {
       languageSelect.addEventListener('change', e => {
         const lang = e.target.value;
@@ -104,7 +97,7 @@ class LayoutTemplate {
     }
 
     // Theme toggle button
-    const themeToggle = document.getElementById('themeToggle');
+    const themeToggle = document.getElementById('theme-toggle');
     if (themeToggle) {
       themeToggle.addEventListener('click', () => {
         this.themeManager.toggleTheme();

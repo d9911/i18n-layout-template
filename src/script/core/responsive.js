@@ -311,5 +311,17 @@ class ResponsiveManager {
   }
 }
 
-// Export for use in other modules
+// Создаем глобальный экземпляр
+const responsiveManager = new ResponsiveManager();
+
+// Экспортируем в глобальную область видимости
+window.responsiveManager = responsiveManager;
 window.ResponsiveManager = ResponsiveManager;
+
+// Экспортируем для использования в других модулях
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    ResponsiveManager,
+    responsiveManager,
+  };
+}

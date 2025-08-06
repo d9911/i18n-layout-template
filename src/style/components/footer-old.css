@@ -1,0 +1,320 @@
+/* Footer component styles for i18n Layout Template */
+
+.template-footer {
+  margin-top: auto;
+  background: var(--glass-bg);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  border-top: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: var(--text-secondary);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-4) var(--space-6);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.footer-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.footer-section h4 {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin: 0;
+  margin-bottom: var(--space-3);
+  line-height: var(--leading-tight);
+}
+
+.footer-section p {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.footer-section p:not(:last-child) {
+  margin-bottom: var(--space-2);
+}
+
+/* Footer links */
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footer-links li {
+  margin: 0;
+}
+
+.footer-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  transition: all var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  border-radius: var(--radius-sm);
+}
+
+.footer-link:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+  transform: translateX(4px);
+}
+
+.footer-link:focus {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+  color: var(--primary-color);
+}
+
+/* Special styling for contact link */
+.footer-link[href^='mailto:'] {
+  font-weight: var(--font-medium);
+  color: var(--primary-color);
+}
+
+.footer-link[href^='mailto:']:hover {
+  color: var(--accent-color);
+}
+
+.footer-link[href^='mailto:']:before {
+  content: '✉';
+  font-size: var(--text-base);
+  margin-right: var(--space-1);
+}
+
+/* Footer bottom section */
+.footer-bottom {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-primary);
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin: 0;
+  line-height: var(--leading-relaxed);
+}
+
+/* Author section styling */
+.footer-section:first-child {
+  position: relative;
+}
+
+.footer-section:first-child::before {
+  content: '';
+  position: absolute;
+  top: -var(--space-2);
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  border-radius: var(--radius-full);
+}
+
+/* Social links (if needed in future) */
+.social-links {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all var(--transition-normal);
+  font-size: var(--text-lg);
+}
+
+.social-link:hover {
+  transform: translateY(-2px);
+  color: var(--primary-color);
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-md);
+}
+
+.social-link:focus {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .footer-container {
+    padding: var(--space-8) var(--space-3) var(--space-4);
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-bottom: var(--space-6);
+  }
+
+  .footer-section h4 {
+    font-size: var(--text-base);
+  }
+
+  .footer-section p,
+  .footer-link {
+    font-size: var(--text-xs);
+  }
+
+  .footer-links {
+    gap: var(--space-1);
+  }
+
+  .social-links {
+    justify-content: center;
+    margin-top: var(--space-3);
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+    font-size: var(--text-base);
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-container {
+    padding: var(--space-6) var(--space-2) var(--space-3);
+  }
+
+  .footer-content {
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+
+  .footer-section {
+    text-align: center;
+    gap: var(--space-2);
+  }
+
+  .footer-section h4 {
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-links {
+    align-items: center;
+  }
+
+  .footer-bottom {
+    padding-top: var(--space-4);
+  }
+}
+
+/* iPhone 6-8 (375px) specific adjustments */
+@media (max-width: 375px) {
+  .footer-container {
+    padding: var(--space-4) var(--space-2) var(--space-2);
+  }
+
+  .footer-content {
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .footer-section {
+    gap: var(--space-1);
+  }
+
+  .footer-section h4 {
+    margin-bottom: var(--space-1);
+  }
+}
+
+/* iPad mini (768px) specific adjustments */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+  }
+
+  .footer-section:last-child {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: high) {
+  .template-footer {
+    border-top: 2px solid var(--border-primary);
+  }
+
+  .footer-bottom {
+    border-top: 2px solid var(--border-primary);
+  }
+
+  .footer-link {
+    text-decoration: underline;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .footer-link:hover {
+    transform: none;
+  }
+
+  .social-link:hover {
+    transform: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .template-footer {
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-top: 1px solid #000;
+    box-shadow: none;
+    color: #000;
+  }
+
+  .footer-link {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  .footer-link[href^='mailto:']:before {
+    content: 'Email: ';
+  }
+
+  .social-links {
+    display: none;
+  }
+}

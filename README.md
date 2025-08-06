@@ -1,5 +1,288 @@
 # i18n Layout Template
 
+Базовый шаблон для создания многоязычных веб-приложений с поддержкой тем и адаптивного дизайна.
+
+## 🎯 Назначение
+
+Этот шаблон предоставляет готовую архитектуру для создания веб-приложений с:
+
+- **Интернационализацией (i18n)** - поддержка множественных языков
+- **Системой тем** - переключение между светлой и темной темами
+- **Адаптивным дизайном** - корректное отображение на всех устройствах
+- **Glass morphism** - современный визуальный стиль
+- **Модульной архитектурой** - легко расширяемая структура
+
+## 📁 Структура проекта
+
+```
+i18n-layout-template/
+├── src/
+│   ├── assets/               # Шрифты, иконки, изображения
+│   ├── i18n/                 # JSON-файлы переводов
+│   │   ├── en.json          # Английский
+│   │   ├── es.json          # Испанский
+│   │   └── ru.json          # Русский
+│   ├── script/
+│   │   ├── core/            # Повторно используемая логика
+│   │   │   ├── i18n.js      # Управление переводами
+│   │   │   ├── theme.js     # Переключение тем
+│   │   │   ├── responsive.js # Адаптивность
+│   │   │   ├── simple-init.js # Базовая инициализация
+│   │   │   └── utils.js     # Общие утилиты
+│   │   └── template/        # Уникальная логика шаблона
+│   │       └── main.js      # Основной скрипт
+│   └── style/
+│       ├── base/            # Базовые стили
+│       │   ├── variables.css # CSS переменные
+│       │   ├── reset.css    # Сброс стилей
+│       │   ├── base.css     # Основные стили (BEM)
+│       │   ├── responsive.css # Адаптивные стили
+│       │   └── utilities.css # Утилитарные классы
+│       ├── components/      # UI-компоненты
+│       │   ├── header.css   # Шапка сайта
+│       │   └── footer.css   # Подвал сайта
+│       └── themes/          # Темы оформления
+│           ├── theme-dark-glass.css
+│           └── pastel-breeze.css
+├── index.html               # Главная страница
+└── README.md               # Этот файл
+```
+
+## 🚀 Быстрый старт
+
+### 1. Клонирование
+
+```bash
+git clone <repository-url>
+cd i18n-layout-template
+```
+
+### 2. Запуск
+
+Откройте `index.html` в браузере или используйте локальный сервер:
+
+```bash
+# Python 3
+python -m http.server 8000
+
+# Node.js
+npx serve .
+
+# PHP
+php -S localhost:8000
+```
+
+### 3. Настройка
+
+- Измените переводы в файлах `src/i18n/*.json`
+- Настройте темы в `src/style/themes/`
+- Добавьте свои компоненты в `src/style/components/`
+
+## 🎨 Особенности
+
+### BEM-нейминг CSS
+
+Все CSS классы используют методологию BEM:
+
+```css
+.card {
+} /* Блок */
+.card__title {
+} /* Элемент */
+.card--featured {
+} /* Модификатор */
+```
+
+### Утилитарные классы
+
+Готовые CSS-утилиты для быстрой разработки:
+
+```css
+.u-flex-center {
+} /* Центрирование */
+.u-text-primary {
+} /* Цвет текста */
+.u-shadow {
+} /* Тень */
+.u-glass {
+} /* Glass эффект */
+```
+
+### JavaScript утилиты
+
+Общие функции для повторного использования:
+
+```javascript
+// Работа с DOM
+DomUtils.createElement('div', { className: 'card' });
+
+// Работа с текстом
+TextUtils.countCharacters(text);
+TextUtils.countWords(text);
+
+// Работа с localStorage
+StorageUtils.saveData('key', data);
+```
+
+## 🌐 Интернационализация
+
+### Добавление нового языка
+
+1. Создайте файл `src/i18n/xx.json`:
+
+```json
+{
+  "page_title": "Заголовок страницы",
+  "welcome_message": "Добро пожаловать"
+}
+```
+
+2. Добавьте язык в `src/script/core/i18n.js`:
+
+```javascript
+this.supportedLanguages = ['en', 'es', 'ru', 'xx'];
+```
+
+3. Добавьте опцию в HTML:
+
+```html
+<option value="xx">Название языка</option>
+```
+
+### Использование переводов
+
+В HTML:
+
+```html
+<h1 data-i18n="welcome_title">Welcome</h1>
+<p data-i18n="welcome_description">Description</p>
+```
+
+В JavaScript:
+
+```javascript
+const translation = i18nManager.getTranslation('welcome_title');
+```
+
+## 🎨 Система тем
+
+### Доступные темы
+
+- **Light** - светлая тема (по умолчанию)
+- **Dark** - темная тема
+- **System** - автоматическое переключение по системным настройкам
+
+### Добавление новой темы
+
+1. Создайте файл `src/style/themes/new-theme.css`
+2. Определите CSS переменные:
+
+```css
+[data-theme='new-theme'] {
+  --primary-color: #your-color;
+  --bg-primary: #your-bg;
+  /* ... */
+}
+```
+
+3. Добавьте тему в `src/script/core/theme.js`:
+
+```javascript
+this.availableThemes = ['light', 'dark', 'system', 'new-theme'];
+```
+
+## 📱 Адаптивность
+
+### Брейкпоинты
+
+- **375px** - мобильные (iPhone 6-8)
+- **414px** - большие мобильные (iPhone X-16)
+- **768px** - планшеты (iPad mini)
+- **1024px** - десктоп
+
+### Утилитарные классы для адаптивности
+
+```css
+.u-md\:hidden {
+} /* Скрыть на планшетах */
+.u-sm\:flex-column {
+} /* Колонка на мобильных */
+```
+
+## 🔧 Настройка для дочерних проектов
+
+### Импорт базовой логики
+
+В дочернем проекте создайте файл `src/script/core/base-imports.js`:
+
+```javascript
+// Импорт базовых скриптов
+import '../../../../i18n-layout-template/src/script/core/utils.js';
+import '../../../../i18n-layout-template/src/script/core/i18n.js';
+import '../../../../i18n-layout-template/src/script/core/theme.js';
+// ... другие импорты
+```
+
+### Импорт базовых стилей
+
+Создайте файл `src/style/core/base-imports.css`:
+
+```css
+@import url('../../../../i18n-layout-template/src/style/base/variables.css');
+@import url('../../../../i18n-layout-template/src/style/base/base.css');
+/* ... другие импорты */
+```
+
+## 📋 Контрольный список
+
+### Базовая настройка
+
+- [ ] Открыть `index.html` в браузере
+- [ ] Проверить переключение языков
+- [ ] Проверить переключение тем
+- [ ] Проверить адаптивность
+
+### Для разработчиков
+
+- [ ] Изучить структуру файлов
+- [ ] Понять BEM-нейминг
+- [ ] Изучить утилитарные классы
+- [ ] Познакомиться с JavaScript утилитами
+
+### Для интеграции
+
+- [ ] Скопировать нужные файлы в свой проект
+- [ ] Настроить импорты
+- [ ] Адаптировать под свои нужды
+- [ ] Протестировать функциональность
+
+## 🤝 Вклад в проект
+
+1. Форкните репозиторий
+2. Создайте ветку для новой функции
+3. Внесите изменения
+4. Создайте Pull Request
+
+## 📄 Лицензия
+
+MIT License - см. файл LICENSE для деталей.
+
+## 🆘 Поддержка
+
+Если у вас есть вопросы или проблемы:
+
+1. Проверьте раздел "Контрольный список"
+2. Изучите структуру файлов
+3. Создайте Issue в репозитории
+
+---
+
+**Создано с ❤️ для упрощения разработки многоязычных веб-приложений**
+
+## EN
+
+# i18n Layout Template
+
 A reusable, embeddable HTML/CSS/JS layout template with internationalization (i18n), theming, and responsive design capabilities. This template provides a solid foundation for web projects that need multi-language support and modern UI features.
 
 ## ✨ Features
@@ -119,13 +402,12 @@ i18n-layout-template/
 2. Include the CSS files in your HTML:
 
 ```html
-
 <link rel="stylesheet" href="src/style/base/variables.css" />
 <link rel="stylesheet" href="src/style/base/reset.css" />
 <link rel="stylesheet" href="src/style/base/base.css" />
 <link rel="stylesheet" href="src/style/components/header.css" />
 <link rel="stylesheet" href="src/style/components/footer.css" />
-<link rel="stylesheet" href="src/style/template/responsive.css" />
+<link rel="stylesheet" href="src/style/base/responsive.css" />
 <link rel="stylesheet" href="src/style/themes/pastel-breeze.css" />
 <link rel="stylesheet" href="src/style/themes/theme-dark-glass.css" />
 ```
@@ -133,7 +415,6 @@ i18n-layout-template/
 3. Include the JavaScript files:
 
 ```html
-
 <script src="src/script/core/i18n.js"></script>
 <script src="src/script/core/theme.js"></script>
 <script src="src/script/core/responsive.js"></script>

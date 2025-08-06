@@ -31,6 +31,11 @@
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 
+  /* Utility Shadows */
+  --u-shadow-default: 0 2px 10px rgba(0,0,0,0.1);
+  --glass-shadow-hover: 0 12px 40px rgba(74, 144, 226, 0.25);
+  --glass-shadow-focus: 0 0 0 3px rgba(74, 144, 226, 0.3);
+
   /* Glass Morphism - Pastel Breeze */
   --glass-bg: rgba(251, 251, 251, 0.25);
   --glass-border: rgba(224, 224, 224, 0.18);
@@ -87,6 +92,9 @@
   --space-16: 4rem; /* 64px */
   --space-20: 5rem; /* 80px */
   --space-24: 6rem; /* 96px */
+
+  /* Utility Spacing */
+  --u-container-padding: 20px;
 
   /* Border Radius */
   --radius-sm: 0.125rem; /* 2px */

@@ -5,17 +5,17 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // Theme initialization
-  const themeToggle = document.getElementById('themeToggle');
+  const themeToggle = document.getElementById('theme-toggle');
   const savedTheme = localStorage.getItem('theme');
 
   if (savedTheme === 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark');
-    const iconSpan = themeToggle?.querySelector('.theme-icon');
+    const iconSpan = themeToggle?.querySelector('.theme-toggle__icon');
     if (iconSpan) {
       iconSpan.textContent = '☀️';
     }
   } else {
-    const iconSpan = themeToggle?.querySelector('.theme-icon');
+    const iconSpan = themeToggle?.querySelector('.theme-toggle__icon');
     if (iconSpan) {
       iconSpan.textContent = '🌙';
     }
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
       document.documentElement.setAttribute('data-theme', newTheme);
-      const iconSpan = themeToggle.querySelector('.theme-icon');
+      const iconSpan = themeToggle.querySelector('.theme-toggle__icon');
       if (iconSpan) {
         iconSpan.textContent = newTheme === 'dark' ? '☀️' : '🌙';
       }
@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Language initialization
-  const languageSwitcher = document.getElementById('languageSelect');
+  const languageSwitcher = document.getElementById('language-select');
   const savedLanguage = localStorage.getItem('language') || 'en';
 
   if (languageSwitcher) {
