@@ -119,22 +119,24 @@ i18n-layout-template/
 2. Include the CSS files in your HTML:
 
 ```html
-<link rel="stylesheet" href="src/style/template/variables.css" />
-<link rel="stylesheet" href="src/style/template/reset.css" />
-<link rel="stylesheet" href="src/style/template/base.css" />
-<link rel="stylesheet" href="src/style/template/header.css" />
-<link rel="stylesheet" href="src/style/template/footer.css" />
+
+<link rel="stylesheet" href="src/style/base/variables.css" />
+<link rel="stylesheet" href="src/style/base/reset.css" />
+<link rel="stylesheet" href="src/style/base/base.css" />
+<link rel="stylesheet" href="src/style/components/header.css" />
+<link rel="stylesheet" href="src/style/components/footer.css" />
 <link rel="stylesheet" href="src/style/template/responsive.css" />
-<link rel="stylesheet" href="src/style/template/pastel-breeze.css" />
-<link rel="stylesheet" href="src/style/template/theme-dark-glass.css" />
+<link rel="stylesheet" href="src/style/themes/pastel-breeze.css" />
+<link rel="stylesheet" href="src/style/themes/theme-dark-glass.css" />
 ```
 
 3. Include the JavaScript files:
 
 ```html
-<script src="src/script/template/i18n.js"></script>
-<script src="src/script/template/theme.js"></script>
-<script src="src/script/template/responsive.js"></script>
+
+<script src="src/script/core/i18n.js"></script>
+<script src="src/script/core/theme.js"></script>
+<script src="src/script/core/responsive.js"></script>
 <script src="src/script/template/main.js"></script>
 ```
 
@@ -146,7 +148,7 @@ i18n-layout-template/
 
 1. Create a new JSON file in `src/i18n/` (e.g., `fr.json`)
 2. Add all translation keys with French translations
-3. Update the supported languages in `src/script/template/i18n.js`:
+3. Update the supported languages in `src/script/core/i18n.js`:
 
 ```javascript
 this.supportedLanguages = ['en', 'es', 'ru', 'fr'];
@@ -160,7 +162,7 @@ this.supportedLanguages = ['en', 'es', 'ru', 'fr'];
 
 ### Customizing Themes
 
-Edit CSS custom properties in `src/style/template/variables.css`:
+Edit CSS custom properties in `src/style/base/variables.css`:
 
 ```css
 :root {
@@ -181,7 +183,7 @@ Replace the demo content in `index.html` with your own:
 
 ### Responsive Breakpoints
 
-Modify breakpoints in `src/script/template/responsive.js`:
+Modify breakpoints in `src/script/core/responsive.js`:
 
 ```javascript
 this.breakpoints = {
