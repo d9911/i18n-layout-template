@@ -1,15 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fbfbfb" />
+    <meta
+      name="description"
+      content="Reusable static HTML template with internationalization, responsive dark theming, and accessible semantic structure."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#121212" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href="https://layout-template.d9911.org/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="i18n Layout Template — multilingual HTML foundation" />
+    <meta
+      property="og:description"
+      content="Reusable static HTML template with internationalization, responsive dark theming, and accessible semantic structure."
+    />
+    <meta property="og:url" content="https://layout-template.d9911.org/" />
+    <meta property="og:image" content="https://layout-template.d9911.org/src/img/android-chrome-512x512.png" />
+    <meta property="og:image:alt" content="i18n Layout Template logo" />
+    <meta property="og:site_name" content="d9911 web applications" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="i18n Layout Template — multilingual HTML foundation" />
+    <meta
+      name="twitter:description"
+      content="Reusable static HTML template with internationalization, responsive dark theming, and accessible semantic structure."
+    />
+    <meta name="twitter:image" content="https://layout-template.d9911.org/src/img/android-chrome-512x512.png" />
+
     <link rel="manifest" href="src/img/site.webmanifest" />
     <link rel="icon" href="src/img/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="src/img/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="src/img/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="src/img/apple-touch-icon.png" />
-    <title data-i18n="page_title">Reusable Layout Template</title>
+    <title data-i18n="page_title">i18n Layout Template — multilingual HTML foundation</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "i18n Layout Template",
+        "url": "https://layout-template.d9911.org/",
+        "description": "Reusable static HTML template with internationalization, responsive dark theming, and accessible semantic structure.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. Requires HTML5.",
+        "inLanguage": ["en", "es", "ru"],
+        "isAccessibleForFree": true
+      }
+    </script>
 
     <!-- Template CSS -->
     <link rel="stylesheet" href="src/style/base/variables.css" />
@@ -31,6 +73,8 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <!-- Header Component -->
     <header class="template-header">
       <div class="header-container">
@@ -38,11 +82,12 @@
           <h1 class="logo" data-i18n="site_title">Your Project</h1>
         </div>
 
-        <nav class="header-nav">
+        <nav class="header-nav" aria-label="Page controls">
           <div class="nav-controls">
             <!-- Language Switcher -->
             <div class="language-controls">
-              <select class="language-select" id="language-select">
+              <label class="sr-only" for="language-select">Interface language</label>
+              <select class="language-select" id="language-select" aria-label="Interface language">
                 <option value="en">English</option>
                 <option value="es">Español</option>
                 <option value="ru">Русский</option>
@@ -50,8 +95,8 @@
             </div>
 
             <!-- Theme Toggle -->
-            <button class="theme-toggle" id="theme-toggle" title="Toggle theme">
-              <span class="theme-toggle__icon">🌙</span>
+            <button class="theme-toggle" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">
+              <span class="theme-toggle__icon" aria-hidden="true"></span>
             </button>
           </div>
         </nav>
@@ -59,10 +104,10 @@
     </header>
 
     <!-- Main Content Area -->
-    <main class="template-main">
+    <main class="template-main" id="main-content" tabindex="-1">
       <div class="main-container">
-        <section class="content-section">
-          <h2 data-i18n="welcome_title">Welcome to the Layout Template</h2>
+        <section class="content-section" aria-labelledby="welcome-title">
+          <h2 id="welcome-title" data-i18n="welcome_title">Welcome to the Layout Template</h2>
           <p data-i18n="welcome_description">
             This is a reusable layout template with internationalization, theming, and responsive design. Replace this content with your own.
           </p>

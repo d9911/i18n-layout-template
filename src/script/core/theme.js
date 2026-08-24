@@ -6,7 +6,7 @@
 
 class ThemeManager {
   constructor() {
-    this.currentTheme = 'light';
+    this.currentTheme = 'dark';
     this.storageKey = 'theme';
     this.availableThemes = ['light', 'dark', 'system'];
     this.systemTheme = 'light';
@@ -18,9 +18,9 @@ class ThemeManager {
    * Инициализация системы тем
    */
   initialize() {
-    // Получаем сохраненную тему из localStorage или используем 'light' по умолчанию
+    // Получаем сохраненную тему из localStorage или используем темную тему по умолчанию
     const savedTheme = localStorage.getItem(this.storageKey);
-    this.currentTheme = this.availableThemes.includes(savedTheme) ? savedTheme : 'light';
+    this.currentTheme = this.availableThemes.includes(savedTheme) ? savedTheme : 'dark';
 
     // Определяем системную тему
     this.detectSystemTheme();
@@ -39,7 +39,7 @@ class ThemeManager {
 
   /**
    * Определение предпочитаемой темы пользователя
-   * Приоритет: localStorage > системная тема > по умолчанию (light)
+   * Приоритет: localStorage > системная тема > по умолчанию (dark)
    */
   detectUserTheme() {
     const savedTheme = localStorage.getItem(this.storageKey);
@@ -52,7 +52,7 @@ class ThemeManager {
       return 'system';
     }
 
-    return 'light';
+    return 'dark';
   }
 
   /**
@@ -126,8 +126,8 @@ class ThemeManager {
 
     // Устанавливаем соответствующий цвет в зависимости от темы
     const themeColors = {
-      light: '#ffffff',
-      dark: '#0f172a',
+      light: '#fbfbfb',
+      dark: '#121212',
     };
 
     metaThemeColor.content = themeColors[themeName] || themeColors.light;
