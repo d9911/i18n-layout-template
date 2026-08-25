@@ -63,22 +63,22 @@ class LayoutTemplate {
    */
   async waitForI18nLoad() {
     return new Promise(resolve => {
-      // If already loaded, resolve immediately
-      if (this.i18nManager.translations && Object.keys(this.i18nManager.translations).length > 0) {
-        resolve();
-        return;
-      }
+      const startedAt = performance.now();
+      const checkTranslations = () => {
+        if (this.i18nManager.translations && Object.keys(this.i18nManager.translations).length > 0) {
+          resolve();
+          return;
+        }
 
-      // Listen for language change event (indicates i18n is loaded)
-      const handleLanguageLoad = () => {
-        document.removeEventListener('languageChanged', handleLanguageLoad);
-        resolve();
+        if (performance.now() - startedAt >= 2000) {
+          resolve();
+          return;
+        }
+
+        setTimeout(checkTranslations, 25);
       };
 
-      document.addEventListener('languageChanged', handleLanguageLoad);
-
-      // Fallback timeout
-      setTimeout(resolve, 2000);
+      checkTranslations();
     });
   }
 
@@ -86,29 +86,13 @@ class LayoutTemplate {
    * Set up event listeners for user interactions
    */
   setupEventListeners() {
-    // Language selector
-    const languageSelect = document.getElementById('language-select');
-    if (languageSelect) {
-      languageSelect.addEventListener('change', e => {
-        const lang = e.target.value;
-        this.i18nManager.setLanguage(lang);
-        localStorage.setItem('language', lang);
-      });
-    }
+    this.setupLanguageMenu();
 
     // Theme toggle button
     const themeToggle = document.getElementById('theme-toggle');
     if (themeToggle) {
       themeToggle.addEventListener('click', () => {
         this.themeManager.toggleTheme();
-      });
-
-      // Add keyboard support
-      themeToggle.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          this.themeManager.toggleTheme();
-        }
       });
     }
 
@@ -123,12 +107,114 @@ class LayoutTemplate {
   }
 
   /**
+   * Connect the accessible language menu to the existing i18n manager.
+   */
+  setupLanguageMenu() {
+    const languageControls = document.querySelector('.language-menu');
+    const languageSelect = document.getElementById('language-select');
+    const menuButton = document.getElementById('language-menu-button');
+    const menuPanel = document.getElementById('language-menu-list');
+    const menuOptions = [...document.querySelectorAll('.language-menu__option')];
+
+    if (!languageControls || !languageSelect || !menuButton || !menuPanel || menuOptions.length === 0) return;
+
+    const closeMenu = (restoreFocus = false) => {
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuPanel.hidden = true;
+      if (restoreFocus) menuButton.focus();
+    };
+
+    const openMenu = () => {
+      menuButton.setAttribute('aria-expanded', 'true');
+      menuPanel.hidden = false;
+      const selectedOption = menuOptions.find(option => option.getAttribute('aria-checked') === 'true');
+      (selectedOption ?? menuOptions[0]).focus();
+    };
+
+    languageSelect.addEventListener('change', event => {
+      this.i18nManager.setLanguage(event.target.value);
+    });
+
+    menuButton.addEventListener('click', () => {
+      if (menuButton.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    menuButton.addEventListener('keydown', event => {
+      if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(event.key)) {
+        event.preventDefault();
+        openMenu();
+        if (event.key === 'ArrowUp') menuOptions.at(-1)?.focus();
+      }
+    });
+
+    menuOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        languageSelect.value = option.dataset.language;
+        languageSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        closeMenu(true);
+      });
+    });
+
+    menuPanel.addEventListener('keydown', event => {
+      const currentIndex = menuOptions.indexOf(document.activeElement);
+      const navigationKeys = ['ArrowDown', 'ArrowUp', 'Home', 'End'];
+
+      if (navigationKeys.includes(event.key)) {
+        event.preventDefault();
+        let nextIndex = currentIndex;
+        if (event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % menuOptions.length;
+        if (event.key === 'ArrowUp') nextIndex = (currentIndex - 1 + menuOptions.length) % menuOptions.length;
+        if (event.key === 'Home') nextIndex = 0;
+        if (event.key === 'End') nextIndex = menuOptions.length - 1;
+        menuOptions[nextIndex].focus();
+      }
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMenu(true);
+      }
+
+      if (event.key === 'Tab') closeMenu();
+    });
+
+    document.addEventListener('pointerdown', event => {
+      if (!languageControls.contains(event.target)) closeMenu();
+    });
+
+    this.updateLanguageMenu(this.i18nManager.getCurrentLanguage());
+  }
+
+  /**
+   * Keep the trigger and checked state synchronized with I18nManager.
+   */
+  updateLanguageMenu(language) {
+    const menuButton = document.getElementById('language-menu-button');
+    const selectedOption = document.querySelector(`.language-menu__option[data-language="${language}"]`);
+    if (!menuButton || !selectedOption) return;
+
+    const flag = selectedOption.dataset.flag ?? '';
+    const name = selectedOption.querySelector('span:nth-child(2)')?.textContent?.trim() ?? language;
+    menuButton.querySelector('.language-menu__flag').textContent = flag;
+    menuButton.querySelector('.language-menu__label').textContent = name;
+    menuButton.setAttribute('aria-label', `Interface language: ${name}`);
+
+    document.querySelectorAll('.language-menu__option').forEach(option => {
+      option.setAttribute('aria-checked', String(option === selectedOption));
+    });
+  }
+
+  /**
    * Set up cross-system communication
    */
   setupCrossSystemCommunication() {
     // When language changes, update theme button text
-    document.addEventListener('languageChanged', () => {
+    document.addEventListener('languageChanged', event => {
       this.themeManager.onLanguageChange();
+      this.updateLanguageMenu(event.detail.language);
     });
 
     // When theme changes, you could update other components

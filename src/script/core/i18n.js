@@ -205,6 +205,22 @@ class I18nManager {
     if (languageSelect) {
       languageSelect.value = this.currentLanguage;
     }
+
+    document.documentElement.lang = this.currentLanguage;
+
+    const selectedOption = document.querySelector(`.language-menu__option[data-language="${this.currentLanguage}"]`);
+    const menuButton = document.getElementById('language-menu-button');
+    if (selectedOption && menuButton) {
+      const flag = selectedOption.dataset.flag || '';
+      const name = selectedOption.querySelector('span:nth-child(2)')?.textContent?.trim() || this.currentLanguage;
+      menuButton.querySelector('.language-menu__flag').textContent = flag;
+      menuButton.querySelector('.language-menu__label').textContent = name;
+      menuButton.setAttribute('aria-label', `Interface language: ${name}`);
+
+      document.querySelectorAll('.language-menu__option').forEach(option => {
+        option.setAttribute('aria-checked', String(option === selectedOption));
+      });
+    }
   }
 
   /**

@@ -60,7 +60,6 @@
 [data-theme='dark'] .form-select,
 [data-theme='dark'] .input-pastel,
 [data-theme='dark'] .language-select,
-[data-theme='dark'] .theme-toggle,
 [data-theme='dark'] .theme-toggle-pastel,
 [data-theme='dark'] .social-link {
   border-color: var(--border-primary);
@@ -72,7 +71,6 @@
 [data-theme='dark'] .btn:hover,
 [data-theme='dark'] .btn-pastel:hover,
 [data-theme='dark'] .language-select:hover,
-[data-theme='dark'] .theme-toggle:hover,
 [data-theme='dark'] .theme-toggle-pastel:hover,
 [data-theme='dark'] .social-link:hover {
   border-color: var(--primary-color);
@@ -107,7 +105,6 @@
 [data-theme='dark'] .form-select:focus,
 [data-theme='dark'] .input-pastel:focus,
 [data-theme='dark'] .language-select:focus,
-[data-theme='dark'] .theme-toggle:focus-visible,
 [data-theme='dark'] .theme-toggle-pastel:focus-visible {
   border-color: var(--primary-color);
   background-color: var(--bg-primary);
@@ -161,7 +158,6 @@
     min-height: 44px;
   }
 
-  [data-theme='dark'] .theme-toggle,
   [data-theme='dark'] .theme-toggle-pastel {
     width: 44px;
     height: 44px;

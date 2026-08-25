@@ -151,15 +151,22 @@ class ThemeManager {
     const themeToggleButton = document.getElementById('theme-toggle');
     if (!themeToggleButton) return;
 
+    const themeText = this.getThemeText(this.currentTheme);
+
     // Обновляем иконку в зависимости от текущей темы
     const themeIcon = themeToggleButton.querySelector('.theme-toggle__icon');
     if (themeIcon) {
       themeIcon.innerHTML = this.getThemeIcon(this.currentTheme);
     }
 
-    // Обновляем aria-label для доступности
-    const themeLabel = this.getThemeLabel(this.currentTheme);
-    themeToggleButton.setAttribute('aria-label', themeLabel);
+    const themeLabel = themeToggleButton.querySelector('.theme-toggle__label');
+    if (themeLabel) {
+      themeLabel.textContent = themeText.label;
+    }
+
+    themeToggleButton.dataset.themeValue = this.currentTheme;
+    themeToggleButton.setAttribute('aria-label', `${themeText.label}. ${themeText.action}`);
+    themeToggleButton.title = `${themeText.theme}: ${themeText.label}`;
   }
 
   /**
@@ -168,26 +175,33 @@ class ThemeManager {
   getThemeIcon(themeName) {
     const icons = {
       light:
-        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>',
-      dark: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+        '<svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59"/></svg>',
+      dark: '<svg viewBox="0 0 24 24" focusable="false"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.5 8.5 0 1 0 20.4 15.2Z"/></svg>',
       system:
-        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+        '<svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
     };
 
     return icons[themeName] || icons.light;
   }
 
   /**
-   * Получение метки для темы
+   * Получение локализованных подписей текущей темы
    */
-  getThemeLabel(themeName) {
-    const labels = {
-      light: 'Switch to dark theme',
-      dark: 'Switch to system theme',
-      system: 'Switch to light theme',
+  getThemeText(themeName) {
+    const translations = {
+      en: { theme: 'Theme', action: 'Switch theme', light: 'Light', dark: 'Dark', system: 'Auto' },
+      es: { theme: 'Tema', action: 'Cambiar tema', light: 'Claro', dark: 'Oscuro', system: 'Auto' },
+      ru: { theme: 'Тема', action: 'Переключить тему', light: 'Светлая', dark: 'Тёмная', system: 'Авто' },
     };
+    const documentLanguage = document.documentElement.lang.split('-')[0];
+    const language = Object.hasOwn(translations, documentLanguage) ? documentLanguage : 'en';
+    const currentTranslations = translations[language];
 
-    return labels[themeName] || 'Toggle theme';
+    return {
+      theme: currentTranslations.theme,
+      action: currentTranslations.action,
+      label: currentTranslations[themeName] || currentTranslations.light,
+    };
   }
 
   /**
