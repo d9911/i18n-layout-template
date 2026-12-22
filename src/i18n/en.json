@@ -27,7 +27,7 @@
   "footer_history": "Project History",
   "footer_docs": "Documentation",
 
-  "footer_copyright": "© 2024 i18n Layout Template. All rights reserved.",
+  "footer_copyright": "© 2025–{year} i18n Layout Template. All rights reserved.",
 
   "light_theme": "Light theme",
   "dark_theme": "Dark theme"

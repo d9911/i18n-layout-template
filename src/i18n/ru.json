@@ -27,7 +27,7 @@
   "footer_history": "История Проекта",
   "footer_docs": "Документация",
 
-  "footer_copyright": "© 2024 i18n Шаблон Макета. Все права защищены.",
+  "footer_copyright": "© 2025–{year} i18n Шаблон Макета. Все права защищены.",
 
   "light_theme": "Светлая тема",
   "dark_theme": "Темная тема"

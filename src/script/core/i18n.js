@@ -113,7 +113,7 @@ class I18nManager {
       responsive_description: 'Fully responsive layout that works on all devices.',
       accessibility_title: 'Accessibility',
       accessibility_description: 'Built with accessibility in mind, following WCAG guidelines.',
-      footer_copyright: '© 2024 Your Project. All rights reserved.',
+      footer_copyright: '© 2025–{year} Your Project. All rights reserved.',
       footer_contact: 'Contact Us',
       footer_about: 'About',
       footer_privacy: 'Privacy Policy',
@@ -239,7 +239,8 @@ class I18nManager {
       return key;
     }
 
-    return translation;
+    // {year} is the current year, so the footer never gets out of date
+    return typeof translation === 'string' ? translation.replace('{year}', new Date().getFullYear()) : translation;
   }
 
   /**

@@ -103,11 +103,34 @@
   margin-right: var(--space-1);
 }
 
-/* Footer bottom */
+/* Footer bottom: project years on the left, its icon in the middle, the author on the right */
 .footer-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
   border-top: 1px solid var(--glass-border);
   padding-top: var(--space-6);
-  text-align: center;
+}
+
+.footer-bottom__mark {
+  display: block;
+}
+
+.footer-bottom__author {
+  justify-self: end;
+}
+
+@media (max-width: 640px) {
+  .footer-bottom {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .footer-bottom__author {
+    justify-self: center;
+  }
 }
 
 .footer-bottom__text {

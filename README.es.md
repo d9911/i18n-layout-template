@@ -61,4 +61,4 @@ Consulta [LICENSE](LICENSE) para el texto completo de la licencia y los término
 
 ## Autor
 
-[Denis Gutsuliak](https://d9911.org/)
+Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2025–2026.
