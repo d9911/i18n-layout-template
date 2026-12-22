@@ -1,64 +1,121 @@
+<div align="center">
+
+<img src="src/img/android-chrome-192x192.png" alt="" width="88">
+
 # i18n Layout Template
 
-English | [Español](README.es.md) | [Русский](README.ru.md)
+**A page skeleton that already speaks three languages.**
 
-i18n Layout Template is a static HTML, CSS, and JavaScript foundation that demonstrates a multilingual, themed, responsive interface.
+Header, footer, language menu, themes and breakpoints in plain HTML, CSS and JavaScript. No dependencies, no build.
 
-## Purpose
+[English](README.md) · [Русский](docs/README.ru.md) · [Español](docs/README.es.md)
 
-Provide a reusable page layout with localization, theme controls, responsive utilities, and semantic page landmarks.
+[![Open the live page](https://img.shields.io/badge/Open%20the%20live%20page-layout--template.d9911.org-1565c0?style=for-the-badge)](https://layout-template.d9911.org/)
 
-## Web address
+![The page switches from English to Spanish and Russian, then from the dark theme to the light one](docs/preview.gif)
 
-[layout-template.d9911.org](https://layout-template.d9911.org/)
+</div>
 
-## Confirmed features
+## What is inside
 
-- Loads English, Spanish, and Russian interface text from JSON files.
-- Provides a keyboard-accessible language menu and a theme control.
-- Supports light, dark, and system theme modes; system mode responds to OS color-scheme changes.
-- Includes header, main, footer, and a skip link in the sample page, plus responsive breakpoint detection.
+| | |
+| --- | --- |
+| **Languages** | English, Spanish, Russian from JSON files; the choice is remembered |
+| **Themes** | Light, dark and system; the system mode follows the OS |
+| **Breakpoints** | Six widths, from 375 to 1536 px, reported as an event |
+| **Accessibility** | Skip link, a language menu that works from the keyboard, `lang` follows the chosen language |
+| **Shortcuts** | <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> next language, + <kbd>T</kbd> next theme (many browsers keep this one for themselves) |
 
-## Use
+## Start
 
-1. Serve the repository locally or open the deployed page.
-2. Use the language menu to change the interface language.
-3. Use the theme control to cycle through the available modes.
-4. Replace the demonstration content in `index.html` and the JSON text for a derived page.
-
-## Local start
-
-Translations are loaded with `fetch`, so serve the repository over HTTP:
+Translations are loaded with `fetch`, so the page needs an HTTP server:
 
 ```bash
+git clone https://github.com/d9911/i18n-layout-template.git
+cd i18n-layout-template
 python3 -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000).
+Open [http://localhost:8000](http://localhost:8000), then replace the content of `<main>` in `index.html`.
 
-## Structure
+## Translate a text
 
-- `index.html` is the sample page and loads the local runtime files.
-- `src/script/core/` contains localization, theme, responsive, and utility code; `src/script/template/` initializes the page.
-- `src/i18n/` contains the three JSON language files.
-- `src/style/base/`, `src/style/components/`, and `src/style/themes/` contain layout, component, and theme styles; `src/img/` contains local icons and the manifest.
+Mark the element with a key and add the key to every file in `src/features/language/locales/`:
 
-## Internationalization and themes
+```html
+<h2 data-i18n="greeting">Hello</h2>
+```
 
-The i18n manager loads `en`, `es`, and `ru` JSON files. It uses the language stored in local storage when it is supported and otherwise uses English; the user can switch among English, Spanish, and Russian manually. The theme manager persists light, dark, or system mode and observes system color-scheme changes in system mode.
+```json
+{ "greeting": "Hello" }
+```
+
+A key missing from the chosen language is shown as the key itself and reported in the console. `{year}` in a text becomes the current year.
+
+## Add a language
+
+1. Copy `src/features/language/locales/en.json` to `src/features/language/locales/de.json` and translate it.
+2. Add `'de'` to `supportedLanguages` in `src/features/language/i18n-manager.js`.
+3. In `index.html` copy one `<option>` of `#language-select` and one `.language-menu__option` button; change `data-language`, `data-flag` and the name.
+4. For the label of the theme button add `de` to `getThemeText()` in `src/features/theme/theme-manager.js`.
+
+## Use it from your code
+
+The managers are global objects, and changes arrive as events on `document`:
+
+```js
+i18nManager.setLanguage('es');
+i18nManager.getTranslation('welcome_title');
+themeManager.setTheme('system'); // light, dark or system
+responsiveManager.isMobile();
+
+document.addEventListener('languageChanged', (event) => console.log(event.detail.language));
+document.addEventListener('themeChanged', (event) => console.log(event.detail.effectiveTheme));
+document.addEventListener('breakpointChanged', (event) => console.log(event.detail.breakpoint));
+```
+
+## How it works
+
+```mermaid
+flowchart LR
+  json["JSON files"] --> i18n["I18nManager"] --> texts["elements with data-i18n"]
+  theme["ThemeManager"] --> attr["data-theme on html"]
+  width["ResponsiveManager"] --> body["classes on body"]
+  i18n -- languageChanged --> theme
+```
+
+<details>
+<summary>On a phone</summary>
+
+<img src="docs/mobile.png" alt="On a phone" width="280">
+
+</details>
+
+## Files
+
+```text
+wrangler.toml              Cloudflare deployment settings
+index.html                 markup and metadata
+src/                       application code
+  app/                     entry point that connects the features, global styles
+  features/
+    language/              translations: a JSON file per language
+    theme/                 light, dark and system themes
+  shared/                  breakpoints, utilities
+  img/                     icons
+  manifest.webmanifest     web app manifest
+```
+
+Features do not import each other; `src/app/main.js` connects them. The page loads these modules directly, without a build step.
 
 ## Deployment
 
-`wrangler.toml` declares `pages_build_output_dir = "."` for the static Pages output.
-
-## Technology
-
-Static HTML, CSS, and browser JavaScript; no package manifest is present in the repository root.
-
-## License
-
-See [LICENSE](LICENSE) for the complete license text and project-specific terms.
+Cloudflare Pages publishes the repository root (`pages_build_output_dir = "."` in `wrangler.toml`).
 
 ## Author
 
 Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2025–2026.
+
+## License
+
+The complete terms are in [LICENSE](LICENSE).

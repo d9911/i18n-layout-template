@@ -1,0 +1,25 @@
+{
+  "name": "i18n-layout-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Page skeleton with languages, themes and breakpoints, without dependencies.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "check": "node .github/scripts/check-site.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d9911/i18n-layout-template.git"
+  },
+  "author": {
+    "name": "Denis Gutsuliak",
+    "email": "admin@d9911.org",
+    "url": "https://d9911.org/"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "bugs": {
+    "url": "https://github.com/d9911/i18n-layout-template/issues"
+  },
+  "homepage": "https://layout-template.d9911.org/"
+}
